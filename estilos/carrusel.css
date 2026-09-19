@@ -1,14 +1,19 @@
 /* El carrusel de servicios.
 
    La fuente de verdad es el propio contenedor que se desplaza: con `scroll-snap`
-   el dedo, la rueda y el teclado ya funcionan, las cuatro tarjetas están siempre
+   el dedo, la rueda y el teclado ya funcionan, las tarjetas están siempre
    en el documento —así que el lector de pantalla las lee todas, en orden— y sin
-   JavaScript sigue siendo usable. `scripts/carrusel.js` sólo agrega las flechas,
-   los puntos y la rotación. */
+   JavaScript sigue siendo usable. `scripts/carrusel.js` sólo agrega los puntos y
+   la rotación. */
 
+/* La vía es angosta a propósito, aunque la franja sea ancha: con más de dos
+   tarjetas a la vista, las últimas no pueden llegar al borde izquierdo —no hay
+   más para desplazar— y se quedan sin parada propia. Con este ancho entra una
+   tarjeta y el borde de la siguiente, y cada punto lleva a la suya. */
 .carrusel {
   position: relative;
-  margin-top: var(--e-4);
+  width: min(100%, 33rem);
+  margin: var(--e-4) auto 0;
 }
 
 .carrusel__via {
@@ -19,93 +24,72 @@
   /* Sin esto, al llegar al final del carrusel el gesto sigue de largo y el
      navegador se va para atrás en el historial. */
   overscroll-behavior-x: contain;
-  padding-block: var(--e-2);
+  /* El recorte horizontal también recorta en vertical: sin este aire, la
+     sombra de las tarjetas queda cortada. */
+  padding-block: var(--e-3);
   /* Lugar para que el contorno del foco no quede cortado por el recorte. */
   padding-inline: 2px;
   scrollbar-width: thin;
 }
 
+/* Cada tarjeta es una lámina como las de los posteos de servicios: verde
+   bosque, bordes muy redondeados, todo centrado y un dibujo arriba. Lleva la
+   clase `panel`, que le cambia los colores desde base.css. */
 .tarjeta {
-  /* Con 85 % del ancho se asoma el borde de la tarjeta siguiente: es lo que le
+  /* Con 70 % del ancho se asoma el borde de la tarjeta siguiente: es lo que le
      dice al dedo que hay más para el costado. */
-  flex: 0 0 min(85%, 20rem);
+  flex: 0 0 min(70%, 23rem);
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: var(--e-2);
-  padding: var(--e-4);
-  background: var(--fondo);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  align-items: center;
+  /* Todas miden lo que la más larga. El contenido va al medio para que en las
+     cortas el sobrante quede repartido y no en un hueco antes del enlace. */
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-5) var(--e-4) var(--e-4);
+  text-align: center;
+  border-radius: var(--radio-grande);
   box-shadow: var(--sombra);
+}
+
+.tarjeta__icono {
+  width: 4rem;
+  height: 4rem;
+  color: var(--acento);
 }
 
 .tarjeta__titulo {
   margin: 0;
+  font-size: 1.4rem;
 }
 
 .tarjeta__texto {
-  flex: 1;
   margin: 0;
   color: var(--texto-suave);
 }
 
 .tarjeta__enlace {
-  align-self: flex-start;
   min-height: 2.75rem;
   display: flex;
   align-items: center;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-/* ---- controles, que crea carrusel.js ----------------------------------- */
-
-.carrusel__controles {
-  display: flex;
-  align-items: center;
-  gap: var(--e-2);
-  margin-top: var(--e-3);
-  flex-wrap: wrap;
-}
-
-.carrusel__boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* Cuadrado y de 44 px: el tamaño mínimo para tocar sin errar. */
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--borde);
-  border-radius: 50%;
-  background: var(--fondo-alto);
-  color: var(--texto);
-  font: inherit;
-  cursor: pointer;
-}
-
-.carrusel__boton:hover:not(:disabled) {
-  border-color: var(--acento);
-  color: var(--acento-fuerte);
-}
-
-.carrusel__boton:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.carrusel__pausa {
-  width: auto;
-  padding-inline: var(--e-3);
-  border-radius: var(--radio);
-  margin-inline-start: auto;
-}
+/* ---- puntos, que crea carrusel.js -------------------------------------- */
 
 .carrusel__puntos {
   display: flex;
+  justify-content: center;
   gap: var(--e-1);
+  margin-top: var(--e-3);
+}
+
+/* Con `display: flex` el atributo `hidden` no alcanza para esconderlos. */
+.carrusel__puntos[hidden] {
+  display: none;
 }
 
 .carrusel__punto {
@@ -131,10 +115,4 @@
 .carrusel__punto[aria-current="true"]::before {
   background: var(--acento);
   border-color: var(--acento);
-}
-
-@media (min-width: 40em) {
-  .tarjeta {
-    flex-basis: 18rem;
-  }
 }

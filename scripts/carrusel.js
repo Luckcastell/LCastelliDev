@@ -1,4 +1,4 @@
-/* Flechas, puntos y rotación del carrusel de servicios.
+/* Puntos y rotación del carrusel de servicios.
  *
  * Todo esto es una mejora: el carrusel ya se desplaza solo con `scroll-snap`
  * (ver estilos/carrusel.css). Acá no se toma el control de nada, se le pide al
@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var ESPERA = 6000; // lo que tarda en pasar sola. Alcanza para leer una tarjeta.
+  var ESPERA = 15000; // lo que tarda en pasar sola. Sobra para leer una tarjeta.
 
   var carrusel = document.querySelector(".carrusel");
   if (!carrusel) return;
@@ -32,27 +32,13 @@
     return quietoPorSistema.matches ? "auto" : "smooth";
   }
 
-  // ---- controles --------------------------------------------------------
-
-  var controles = document.createElement("div");
-  controles.className = "carrusel__controles";
-
-  function boton(clase, etiqueta, dibujo) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = clase;
-    b.setAttribute("aria-label", etiqueta);
-    b.innerHTML = dibujo;
-    return b;
+  // Dónde queda cada tarjeta, medido desde la primera: así no importa quién sea
+  // el offsetParent ni el relleno de la vía.
+  function posicionDe(indice) {
+    return tarjetas[indice].offsetLeft - tarjetas[0].offsetLeft;
   }
 
-  var flecha = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">' +
-    '<path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2" ' +
-    'stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  var anterior = boton("carrusel__boton", "Servicio anterior", flecha);
-  var siguiente = boton("carrusel__boton", "Servicio siguiente",
-    flecha.replace('d="M15 4 7 12l8 8"', 'd="M9 4l8 8-8 8"'));
+  // ---- puntos -----------------------------------------------------------
 
   var puntos = document.createElement("div");
   puntos.className = "carrusel__puntos";
@@ -71,52 +57,49 @@
     return b;
   });
 
-  var pausa = document.createElement("button");
-  pausa.type = "button";
-  pausa.className = "carrusel__boton carrusel__pausa";
-  pausa.setAttribute("aria-pressed", "false");
-  pausa.textContent = "Pausar rotación";
-
-  controles.appendChild(anterior);
-  controles.appendChild(siguiente);
-  controles.appendChild(puntos);
-  controles.appendChild(pausa);
-  carrusel.appendChild(controles);
+  carrusel.appendChild(puntos);
 
   // ---- moverse ----------------------------------------------------------
 
   var actual = 0;
 
   function irA(indice) {
-    actual = (indice + tarjetas.length) % tarjetas.length;
-    via.scrollTo({ left: tarjetas[actual].offsetLeft - via.offsetLeft, behavior: comoDesplazar() });
+    via.scrollTo({ left: posicionDe((indice + tarjetas.length) % tarjetas.length), behavior: comoDesplazar() });
   }
 
-  anterior.addEventListener("click", function () {
-    detenerPorLaPersona();
-    irA(actual - 1);
-  });
-
-  siguiente.addEventListener("click", function () {
-    detenerPorLaPersona();
-    irA(actual + 1);
-  });
+  function marcar(indice) {
+    actual = indice;
+    botonesDePunto.forEach(function (b, i) {
+      if (i === indice) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+  }
 
   // Cuál se está viendo se pregunta mirando, no llevando la cuenta: el dedo y
-  // la rueda mueven el carrusel sin avisar.
-  if ("IntersectionObserver" in window) {
-    var mirada = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (!entrada.isIntersecting) return;
-        actual = tarjetas.indexOf(entrada.target);
-        botonesDePunto.forEach(function (b, i) {
-          if (i === actual) b.setAttribute("aria-current", "true");
-          else b.removeAttribute("aria-current");
-        });
-      });
-    }, { root: via, threshold: 0.6 });
-    tarjetas.forEach(function (t) { mirada.observe(t); });
+  // la rueda mueven el carrusel sin avisar. Es la tarjeta más cerca del borde
+  // izquierdo, salvo en el tope: ahí la última no puede llegar al borde.
+  function cualSeVe() {
+    if (via.scrollLeft >= via.scrollWidth - via.clientWidth - 1) return tarjetas.length - 1;
+    var mejor = 0;
+    tarjetas.forEach(function (t, i) {
+      if (Math.abs(posicionDe(i) - via.scrollLeft) < Math.abs(posicionDe(mejor) - via.scrollLeft)) mejor = i;
+    });
+    return mejor;
   }
+
+  // Un cálculo por cuadro alcanza: el evento de desplazamiento llega muchas
+  // más veces que eso.
+  var pendiente = false;
+  via.addEventListener("scroll", function () {
+    if (pendiente) return;
+    pendiente = true;
+    window.requestAnimationFrame(function () {
+      pendiente = false;
+      marcar(cualSeVe());
+    });
+  }, { passive: true });
+
+  marcar(cualSeVe());
 
   // ---- rotación ---------------------------------------------------------
 
@@ -131,8 +114,6 @@
     if (rotando() || frenadaPorLaPersona) return;
     if (quietoPorSistema.matches || cabenTodas()) return;
     reloj = window.setInterval(function () { irA(actual + 1); }, ESPERA);
-    pausa.setAttribute("aria-pressed", "false");
-    pausa.textContent = "Pausar rotación";
   }
 
   function frenar() {
@@ -141,24 +122,13 @@
     reloj = 0;
   }
 
-  /* Quien tocó una flecha, un punto o el botón está mirando algo: la rotación
-     no vuelve sola, porque moverle el contenido bajo la vista es lo más molesto
-     que puede hacer un carrusel. */
+  /* Quien tocó un punto está mirando algo: la rotación no vuelve sola, porque
+     moverle el contenido bajo la vista es lo más molesto que puede hacer un
+     carrusel. Es también la forma de detenerla para siempre. */
   function detenerPorLaPersona() {
     frenadaPorLaPersona = true;
     frenar();
-    pausa.setAttribute("aria-pressed", "true");
-    pausa.textContent = "Reanudar rotación";
   }
-
-  pausa.addEventListener("click", function () {
-    if (rotando()) {
-      detenerPorLaPersona();
-    } else {
-      frenadaPorLaPersona = false;
-      arrancar();
-    }
-  });
 
   // Pausas temporales: mientras el puntero está encima, mientras hay foco
   // adentro —si no, al navegar con teclado se corre el contenido bajo el foco—
@@ -175,11 +145,11 @@
     else arrancar();
   });
 
-  // Si las cuatro entran en pantalla, mover algo que ya se ve entero sólo
-  // molesta: se esconden los controles y no rota.
+  // Si entran todas en pantalla, mover algo que ya se ve entero sólo
+  // molesta: se esconden los puntos y no rota.
   function acomodarALoQueEntra() {
     var sobran = cabenTodas();
-    controles.hidden = sobran;
+    puntos.hidden = sobran;
     if (sobran) frenar();
     else arrancar();
   }

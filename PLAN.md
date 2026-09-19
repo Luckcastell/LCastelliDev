@@ -45,10 +45,12 @@ Dónde trabajo —Caballito y Flores, toda CABA, y virtual para el resto—, Con
 con enlaces a mail y WhatsApp, y pie. Todo lo que Luca tiene que definir está
 marcado (ver §5).
 
-**Fase 3 — Carrusel. HECHA.** Las cuatro tarjetas de servicios con `scroll-snap`,
-usables sin JavaScript; flechas, puntos y rotación como agregado. La rotación no
-arranca si las cuatro tarjetas ya entran en pantalla, ni con movimiento reducido,
-y frena con el puntero encima, con el foco adentro o con la pestaña oculta.
+**Fase 3 — Carrusel. HECHA.** Las cinco tarjetas de servicios con `scroll-snap`,
+usables sin JavaScript; puntos centrados y rotación cada 15 s como agregado, sin
+flechas ni botón de pausa. La vía es angosta y va centrada: con más de dos
+tarjetas a la vista, las últimas se quedan sin parada propia. La rotación no
+arranca si las tarjetas ya entran todas en pantalla, ni con movimiento reducido; frena con el puntero encima, con
+el foco adentro o con la pestaña oculta, y se detiene del todo al tocar un punto.
 
 **Fase 4 — Metadatos. HECHA menos las direcciones.** Título, descripción, Open
 Graph, `theme-color`, favicon, `robots.txt` y `404.html`. Faltan el dominio y la
@@ -66,16 +68,13 @@ testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
 Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
-- **Hero**: el título de una línea y las dos oraciones que lo siguen.
-- **Sobre mí**: tres o cuatro oraciones. Quién sos, desde cuándo, cómo trabajás
-  con el cliente, y por qué te elegiría alguien que no entiende de sistemas.
-- **Servicios**: dos o tres oraciones por cada uno de los cuatro. Qué incluye y
-  qué gana el negocio, en resultados y no en tecnologías.
+- **Hero**: el título de una línea. La bajada, Sobre mí, los cinco servicios
+  y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
 - **Contacto**: el mail, el número de WhatsApp con código de país, y una frase
   invitando a escribir.
 - **Pie**: qué va además del nombre y el año.
-- **Imágenes**: un retrato en `.webp` de menos de 150 KB, y una imagen para
-  compartir de 1200×630 en JPG.
+- **Imagen para compartir**: 1200×630 en JPG. El retrato ya está: sale de
+  `foto1.png`, exportado a 640×640 en WebP (17 KB).
 - **Dominio** y dónde se publica.
 - Si se pueden **nombrar los negocios** de Caballito y Flores con los que ya
   trabajaste, o pedirles un testimonio.
@@ -86,8 +85,8 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
   que falta es lo que sólo puede escribir Luca.
 - **La vista previa de WhatsApp queda cacheada** y engaña al probar: si se cambia
   la imagen, hay que cambiarle el nombre al archivo.
-- **El retrato es lo único que puede arruinar el peso de la página.** Exportarlo
-  chico antes de sumarlo.
+- **El retrato es lo único que puede arruinar el peso de la página.** Si se
+  cambia, exportarlo chico —menos de 150 KB— antes de sumarlo.
 - **El plan gratuito de Vercel es para proyectos no comerciales**, y esta página
   ofrece servicios. Cloudflare Pages, Netlify y GitHub Pages permiten uso
   comercial en sus planes gratuitos. El dominio `.com.ar` se puede comprar en

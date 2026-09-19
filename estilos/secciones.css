@@ -19,11 +19,24 @@
   min-height: var(--alto-barra);
 }
 
+/* El nombre en mayúsculas y espaciado, como en el logo. */
 .barra__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
   font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--texto);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.barra__logo {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
 }
 
 /* Sin menú hamburguesa: en el celular la lista se desplaza de costado. Son
@@ -49,8 +62,8 @@
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding-inline: var(--e-2);
-  border-radius: var(--radio);
+  padding-inline: var(--e-3);
+  border-radius: 999px;
   color: var(--texto-suave);
   text-decoration: none;
   white-space: nowrap;
@@ -64,8 +77,8 @@
 /* La sección que se está viendo. La marca navegacion.js; sin JavaScript no se
    pierde nada, sólo esta ayuda visual. */
 .barra__lista a[aria-current="true"] {
-  color: var(--acento-fuerte);
-  box-shadow: inset 0 -2px 0 var(--acento);
+  background: var(--acento);
+  color: var(--acento-contraste);
 }
 
 /* ---- secciones --------------------------------------------------------- */
@@ -75,9 +88,20 @@
   scroll-margin-top: calc(var(--alto-barra) + var(--e-3));
 }
 
-.seccion--alterna {
-  background: var(--fondo-alto);
-  border-block: 1px solid var(--borde);
+/* La franja verde hoja de los posteos. Adentro el texto pasa a oscuro, y los
+   controles que no son lámina se acomodan solos con las variables. */
+.seccion--banda {
+  --texto: var(--banda-texto);
+  --texto-suave: var(--banda-texto);
+  --foco: var(--banda-texto);
+  background: var(--banda);
+  color: var(--texto);
+}
+
+/* Cuando la sección es una lámina con arco, la franja sólo asoma alrededor:
+   el aire de adentro lo pone la lámina. */
+.seccion--lamina {
+  padding-block: var(--e-5);
 }
 
 .seccion__bajada {
@@ -85,8 +109,43 @@
   max-width: 60ch;
 }
 
-.texto-largo {
-  max-width: 65ch;
+/* Servicios: el carrusel angosto va al medio de la franja, y el título y la
+   bajada lo acompañan, como en los posteos. */
+.seccion--centrada {
+  text-align: center;
+}
+
+.seccion--centrada .seccion__bajada {
+  margin-inline: auto;
+}
+
+/* ---- lámina con arco --------------------------------------------------- */
+
+/* La forma de los posteos: pegada a un borde de la pantalla y terminada en
+   curva del otro lado, con la franja verde asomando alrededor. */
+.lamina {
+  --hueco: clamp(1.25rem, 5vw, 4rem);
+  padding-block: var(--e-6);
+  margin-inline-end: var(--hueco);
+  border-radius: 0 var(--curva) var(--curva) 0;
+}
+
+.lamina--desde-derecha {
+  margin-inline: var(--hueco) 0;
+  border-radius: var(--curva) 0 0 var(--curva);
+}
+
+/* La lámina es más angosta que la página, así que centrar el contenido adentro
+   lo correría de la columna de las otras secciones. Se calcula el ancho y el
+   margen como si la lámina ocupara toda la página, sin salirse de ella. */
+.lamina > .contenedor {
+  --ancho: min(100% + var(--hueco) - 2 * var(--margen), var(--ancho-max));
+  width: min(var(--ancho), 100% - 2 * var(--margen));
+  margin-inline: calc((100% + var(--hueco) - var(--ancho)) / 2) 0;
+}
+
+.lamina--desde-derecha > .contenedor {
+  margin-inline-start: max(var(--margen), (100% - var(--hueco) - var(--ancho)) / 2);
 }
 
 /* ---- hero -------------------------------------------------------------- */
@@ -98,8 +157,17 @@
   align-items: flex-start;
 }
 
+.hero__nombre {
+  margin-bottom: var(--e-2);
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .hero__bajada {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--texto-suave);
   max-width: 55ch;
 }
@@ -108,15 +176,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--e-3);
+  margin: var(--e-4) 0 0;
 }
 
+/* Recortado en círculo con un aro, como la foto de perfil y el logo. En el
+   celular va primero: la cara es lo que dice «hay una persona detrás». La
+   imagen no se enfoca ni se lee distinto, así que moverla no cambia nada para
+   el teclado ni el lector de pantalla. */
 .hero__retrato {
-  width: min(100%, 20rem);
+  order: -1;
+  width: min(60%, 13rem);
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: var(--radio);
-  border: 1px solid var(--borde);
-  box-shadow: var(--sombra);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.4rem var(--panel),
+    0 0 0 0.55rem var(--acento),
+    var(--sombra);
 }
 
 @media (min-width: 40em) {
@@ -129,6 +205,24 @@
   .hero__texto {
     flex: 1 1 28rem;
   }
+
+  .hero__retrato {
+    order: 0;
+    width: min(40%, 20rem);
+    /* Lejos del arco: si no, la curva le muerde el aro. */
+    margin-inline-end: clamp(0rem, 6vw, 5rem);
+  }
+}
+
+/* ---- sobre mí ---------------------------------------------------------- */
+
+/* Grande y en negrita, como el texto de presentación de los posteos: son
+   cuatro oraciones y tienen que leerse de un vistazo. */
+.sobre-mi__texto {
+  max-width: 40ch;
+  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* ---- dónde trabajo ----------------------------------------------------- */
@@ -142,7 +236,9 @@
   padding: var(--e-4);
   background: var(--fondo-alto);
   border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  border-radius: var(--radio-grande);
+  /* El borde grueso de un solo lado repite el arco de las láminas en chico. */
+  border-top: 0.4rem solid var(--acento);
 }
 
 .zona__caso h3 {
@@ -160,17 +256,13 @@
   }
 }
 
-/* En la sección alterna, las tarjetas van al revés para que se distingan. */
-.seccion--alterna .zona__caso {
-  background: var(--fondo);
-}
-
 /* ---- contacto ---------------------------------------------------------- */
 
 .contacto {
   display: grid;
   gap: var(--e-4);
   max-width: 34rem;
+  margin-top: var(--e-4);
 }
 
 .contacto li {
@@ -200,10 +292,11 @@
 
 /* ---- pie --------------------------------------------------------------- */
 
+/* El verde casi negro del logo, en los dos temas: cierra la página igual que
+   el fondo del logo cierra el círculo. */
 .pie {
+  --panel: var(--pie);
   padding-block: var(--e-5);
-  border-top: 1px solid var(--borde);
-  color: var(--texto-suave);
   font-size: 0.95rem;
 }
 
@@ -216,4 +309,5 @@
 
 .pie p {
   margin: 0;
+  color: var(--texto-suave);
 }

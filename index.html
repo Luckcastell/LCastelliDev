@@ -26,8 +26,10 @@
 <meta property="og:image:alt" content="Luca Castelli, desarrollo web y sistemas de gestión en Buenos Aires">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10141a" media="(prefers-color-scheme: dark)">
+<!-- Copia de --fondo de base.css, en las dos paletas: el <meta> no puede leer
+     variables de CSS. Si cambia la paleta, cambiar también esto. -->
+<meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#091f13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
 
 <link rel="stylesheet" href="estilos/base.css">
@@ -50,7 +52,10 @@
 
 <header class="barra">
   <div class="barra__interior contenedor">
-    <a class="barra__marca" href="#inicio">Luca Castelli</a>
+    <a class="barra__marca" href="#inicio">
+      <img class="barra__logo" src="imagenes/favicon.svg" width="32" height="32" alt="">
+      Luca Castelli
+    </a>
     <nav class="barra__nav" aria-label="Principal">
       <ul class="barra__lista">
         <li><a href="#inicio">Inicio</a></li>
@@ -65,41 +70,33 @@
 
 <main id="contenido">
 
-  <section id="inicio" class="seccion seccion--hero" aria-labelledby="titulo-inicio">
-    <div class="contenedor hero">
-      <div class="hero__texto">
-        <!-- PENDIENTE (hero): el título tiene que decir en una línea qué hacés y
-             para quién. Ejemplo de forma, no de contenido: "Páginas y sistemas
-             para que tu negocio deje de anotar en papel". Máximo 70 caracteres. -->
-        <h1 id="titulo-inicio">[[TÍTULO: qué hacés y para quién, en una línea]]</h1>
-        <!-- PENDIENTE (hero): dos oraciones que amplíen el título, en primera
-             persona y sin vocabulario técnico. El cliente es un negocio chico. -->
-        <p class="hero__bajada">[[BAJADA: dos oraciones, en primera persona, sin tecnicismos]]</p>
-        <p class="hero__acciones">
-          <a class="boton boton--principal" href="#contacto">Hablemos de tu negocio</a>
-          <a class="boton" href="#servicios">Ver servicios</a>
-        </p>
+  <section id="inicio" class="seccion seccion--banda seccion--lamina" aria-labelledby="titulo-inicio">
+    <div class="lamina panel">
+      <div class="contenedor hero">
+        <div class="hero__texto">
+          <p class="hero__nombre">Luca Castelli</p>
+          <h2 id="titulo-inicio">Técnico en computación · <br>Desarrollador de software</h2>
+          <p class="hero__bajada">Soy desarrollador de software independiente. Ofrezco servicios de desarrollo de software y e-commerce para optimizar el trabajo de mis clientes y potenciar su presencia y ventas online.</p>
+          <p class="hero__acciones">
+            <a class="boton boton--principal" href="#contacto">Hablemos de tu negocio</a>
+            <a class="boton" href="#servicios">Ver servicios</a>
+          </p>
+        </div>
+        <img class="hero__retrato" src="imagenes/retrato.webp"
+             alt="Luca Castelli, con saco oscuro y camisa gris"
+             width="320" height="320" loading="eager" fetchpriority="high">
       </div>
-      <!-- PENDIENTE (retrato): foto tuya, recortada cuadrada, exportada a .webp
-           de menos de 150 KB, con las medidas reales en width y height. -->
-      <img class="hero__retrato" src="imagenes/retrato-PENDIENTE.webp"
-           alt="[[ALT: descripción breve de la foto]]"
-           width="320" height="320" loading="eager" fetchpriority="high">
     </div>
   </section>
 
   <section id="sobre-mi" class="seccion" aria-labelledby="titulo-sobre-mi">
     <div class="contenedor">
       <h2 id="titulo-sobre-mi">Sobre mí</h2>
-      <!-- PENDIENTE (sobre mí): tres o cuatro oraciones en primera persona.
-           Tiene que responder: quién sos, hace cuánto trabajás en esto, cómo
-           trabajás con el cliente, y por qué te elegiría alguien que no entiende
-           de sistemas. Unos 500 caracteres. -->
-      <p class="texto-largo">[[SOBRE MÍ: quién sos, desde cuándo, cómo trabajás y por qué te elegirían]]</p>
+      <p class="sobre-mi__texto">Cuento con amplia experiencia en el desarrollo de soluciones para distintos negocios, incluyendo sistemas de inventario, gestión financiera y paginas web, tanto e-commerce como de otros tipos.</p>
     </div>
   </section>
 
-  <section id="servicios" class="seccion seccion--alterna" aria-labelledby="titulo-servicios">
+  <section id="servicios" class="seccion seccion--banda seccion--centrada" aria-labelledby="titulo-servicios">
     <div class="contenedor">
       <h2 id="titulo-servicios">Servicios</h2>
       <p class="seccion__bajada">Lo que puedo hacer por tu negocio.</p>
@@ -107,35 +104,59 @@
       <div class="carrusel" role="group" aria-roledescription="carrusel" aria-label="Servicios">
         <ul class="carrusel__via">
 
-          <li class="tarjeta">
-            <h3 class="tarjeta__titulo">Desarrollo web</h3>
-            <!-- PENDIENTE (servicio): dos o tres oraciones sobre qué incluye y
-                 qué gana el cliente. Hablar de resultados, no de tecnologías. -->
-            <p class="tarjeta__texto">[[QUÉ INCLUYE Y QUÉ GANA EL CLIENTE]]</p>
-            <a class="tarjeta__enlace" href="#contacto">Consultar por desarrollo web</a>
+          <li class="tarjeta panel">
+            <svg class="tarjeta__icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="10" width="52" height="40" rx="4"/><path d="M6 19h52M11 14.5h.01M16 14.5h.01M21 14.5h.01"/><circle cx="29" cy="35" r="9"/><path d="M20 35h18M29 26c-3.5 5-3.5 13 0 18M29 26c3.5 5 3.5 13 0 18M40 39l12 5-5 2-2 5z"/>
+            </svg>
+            <h3 class="tarjeta__titulo">Páginas web</h3>
+            <p class="tarjeta__texto">Tu negocio con página propia: qué vendés, dónde estás, cómo te escriben y por qué conviene elegirte. La hago a tu medida, liviana para que abra rápido en el celular y preparada para que te encuentren en Google. Vos me contás cómo trabajás y del resto me encargo yo.</p>
+            <a class="tarjeta__enlace" href="#contacto">Consultar por una página web</a>
           </li>
 
-          <li class="tarjeta">
+          <li class="tarjeta panel">
+            <svg class="tarjeta__icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="10" width="52" height="40" rx="4"/><path d="M6 19h52M11 14.5h.01M16 14.5h.01M21 14.5h.01"/><path d="M17 29h30l-3-5H20zM19 29v14h26V29M28 43v-8h7v8"/>
+            </svg>
+            <h3 class="tarjeta__titulo">Tiendas online</h3>
+            <p class="tarjeta__texto">Tu negocio vendiendo por internet, a cualquier hora: los productos con foto y precio, el carrito y los medios de pago y de envío que ya usás. En estos tiempos, en que el 40 % de las compras se hacen en línea, es de lo más pedido. Si ya vendés por WhatsApp o Instagram, la tienda te ordena los pedidos y te ahorra las idas y vueltas.</p>
+            <a class="tarjeta__enlace" href="#contacto">Consultar por una tienda online</a>
+          </li>
+
+          <li class="tarjeta panel">
+            <svg class="tarjeta__icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10h22v20H21zM8 34h22v20H8zM34 34h22v20H34zM29 10v6h6v-6M16 34v6h6v-6M42 34v6h6v-6"/>
+            </svg>
             <h3 class="tarjeta__titulo">Gestión de inventario</h3>
-            <p class="tarjeta__texto">[[QUÉ INCLUYE Y QUÉ GANA EL CLIENTE]]</p>
+            <p class="tarjeta__texto">No queremos deshacernos de las viejas formas porque sí. Con mi sistema de gestión de inventario, la productividad del negocio puede aumentar mucho: podés comparar todo lo que quieras en un solo clic, subir los precios de todos tus productos de una sola vez y mucho más.</p>
             <a class="tarjeta__enlace" href="#contacto">Consultar por gestión de inventario</a>
           </li>
 
-          <li class="tarjeta">
+          <li class="tarjeta panel">
+            <svg class="tarjeta__icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 56h48M13 56V44h8v12M28 56V38h8v18M43 56V32h8v24M10 28l12-10 10 8 20-16M45 10h7v7"/>
+            </svg>
             <h3 class="tarjeta__titulo">Gestión de finanzas</h3>
-            <p class="tarjeta__texto">[[QUÉ INCLUYE Y QUÉ GANA EL CLIENTE]]</p>
+            <p class="tarjeta__texto">¿Estás cansado de anotar todo el día los ingresos y egresos en ese cuaderno? Con mi sistema de gestión de finanzas sólo vas a tener que tocar un botón para los gastos o las ganancias comunes, y escribir menos de un renglón si es un gasto o una ganancia extraordinaria.</p>
             <a class="tarjeta__enlace" href="#contacto">Consultar por gestión de finanzas</a>
           </li>
 
-          <li class="tarjeta">
+          <li class="tarjeta panel">
+            <svg class="tarjeta__icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="8" width="52" height="36" rx="4"/><path d="M26 44l-2 10h16l-2-10M20 54h24M24 20l-6 6 6 6M40 20l6 6-6 6M35 17l-6 18"/>
+            </svg>
             <h3 class="tarjeta__titulo">Sistemas a medida</h3>
-            <p class="tarjeta__texto">[[QUÉ INCLUYE Y QUÉ GANA EL CLIENTE]]</p>
+            <p class="tarjeta__texto">¿Tu negocio tiene una vuelta que no se parece a ninguna otra? Presupuestos que se arman solos, turnos, remitos, listas de precios: lo que hoy te lleva horas de planilla o de cuaderno se puede resolver con un sistema hecho para vos. Primero miro cómo trabajás y recién después te digo qué se puede hacer y cuánto sale. Cualquier pedido de sistema o página web se acepta, así que no tengas miedo de preguntar: tengo precios accesibles y buenas promociones todos los meses.</p>
             <a class="tarjeta__enlace" href="#contacto">Consultar por un sistema a medida</a>
           </li>
 
         </ul>
 
-        <!-- Los controles los crea carrusel.js: sin JavaScript el carrusel se
+        <!-- Los puntos los crea carrusel.js: sin JavaScript el carrusel se
              desplaza igual con el dedo, la rueda y el teclado. -->
       </div>
     </div>
@@ -144,6 +165,7 @@
   <section id="zona" class="seccion" aria-labelledby="titulo-zona">
     <div class="contenedor">
       <h2 id="titulo-zona">Dónde trabajo</h2>
+      <p class="seccion__bajada">Trabajo en CABA, principalmente en los barrios de Caballito y Flores. Si sos de otra zona, podés contactarme para tener un encuentro virtual.</p>
       <ul class="zona">
         <li class="zona__caso">
           <h3>Caballito y Flores</h3>
@@ -161,37 +183,39 @@
     </div>
   </section>
 
-  <section id="contacto" class="seccion seccion--alterna" aria-labelledby="titulo-contacto">
-    <div class="contenedor">
-      <h2 id="titulo-contacto">Contacto</h2>
-      <!-- PENDIENTE (contacto): una o dos oraciones invitando a escribir, y
-           decir en cuánto contestás si te querés comprometer a un plazo. -->
-      <p class="seccion__bajada">[[INVITACIÓN A ESCRIBIR, y en cuánto contestás]]</p>
+  <section id="contacto" class="seccion seccion--banda seccion--lamina" aria-labelledby="titulo-contacto">
+    <div class="lamina lamina--desde-derecha panel">
+      <div class="contenedor">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <!-- PENDIENTE (contacto): una o dos oraciones invitando a escribir, y
+             decir en cuánto contestás si te querés comprometer a un plazo. -->
+        <p class="seccion__bajada">[[INVITACIÓN A ESCRIBIR, y en cuánto contestás]]</p>
 
-      <ul class="contacto">
-        <li>
-          <!-- PENDIENTE (mail): reemplazar en el href y en el texto. -->
-          <a class="boton boton--principal" href="mailto:PENDIENTE@ejemplo.com">
-            Escribirme un mail
-          </a>
-          <span class="contacto__dato">PENDIENTE@ejemplo.com</span>
-        </li>
-        <li>
-          <!-- PENDIENTE (WhatsApp): el número va sin +, sin espacios y sin
-               guiones, con código de país y el 9: 549113xxxxxxx. -->
-          <a class="boton boton--principal" href="https://wa.me/PENDIENTE"
-             target="_blank" rel="noopener">
-            Escribirme por WhatsApp <span class="contacto__aparte">(se abre WhatsApp)</span>
-          </a>
-          <span class="contacto__dato">[[NÚMERO COMO LO QUERÉS MOSTRAR]]</span>
-        </li>
-      </ul>
+        <ul class="contacto">
+          <li>
+            <!-- PENDIENTE (mail): reemplazar en el href y en el texto. -->
+            <a class="boton boton--principal" href="mailto:PENDIENTE@ejemplo.com">
+              Escribirme un mail
+            </a>
+            <span class="contacto__dato">PENDIENTE@ejemplo.com</span>
+          </li>
+          <li>
+            <!-- PENDIENTE (WhatsApp): el número va sin +, sin espacios y sin
+                 guiones, con código de país y el 9: 549113xxxxxxx. -->
+            <a class="boton boton--principal" href="https://wa.me/PENDIENTE"
+               target="_blank" rel="noopener">
+              Escribirme por WhatsApp <span class="contacto__aparte">(se abre WhatsApp)</span>
+            </a>
+            <span class="contacto__dato">[[NÚMERO COMO LO QUERÉS MOSTRAR]]</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="pie">
+<footer class="pie panel">
   <div class="contenedor pie__interior">
     <!-- PENDIENTE (pie): decidir qué va acá. Suele ir el nombre, el año, y a
          veces enlaces a redes o al repositorio. Si no va nada más, dejar sólo

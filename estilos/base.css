@@ -3,19 +3,40 @@
    en ningún otro lado, así la paleta oscura es un bloque y no una copia del
    sitio entero. */
 
+/* La paleta sale de la identidad que Luca ya usa en Instagram y en su logo:
+   verde bosque, verde hoja, un verde brote para los detalles y texto crema. Así
+   quien llega desde un posteo reconoce el sitio de entrada. */
 :root {
   /* Colores, con nombres de para qué sirven y no de qué color son: cambiar la
-     paleta es reescribir estos valores, no buscar «azul» por todo el CSS. */
-  --fondo: #f7f8fa;
-  --fondo-alto: #ffffff;
-  --texto: #1a1f26;
-  --texto-suave: #4d5560;
-  --acento: #10556b;
-  --acento-fuerte: #0c4152;
-  --acento-contraste: #ffffff;
-  --borde: #d6dbe1;
-  --foco: #0b6d8c;
-  --sombra: 0 1px 2px rgb(16 31 38 / 8%), 0 8px 24px rgb(16 31 38 / 6%);
+     paleta es reescribir estos valores, no buscar «verde» por todo el CSS. */
+  --fondo: #f5efe2;
+  --fondo-alto: #fffaf0;
+  --texto: #12291d;
+  --texto-suave: #435a4b;
+  --acento: #244737;
+  --acento-fuerte: #091f13;
+  --acento-contraste: #f5efe2;
+  --borde: #ddd2bb;
+  --foco: #2f6b3e;
+  --sombra: 0 1px 2px rgb(9 31 19 / 10%), 0 10px 28px rgb(9 31 19 / 12%);
+
+  /* Las láminas oscuras —el hero, las tarjetas, el contacto— son iguales en los
+     dos temas: son la marca, y el texto crema sobre verde bosque se lee igual de
+     bien con el sistema claro que con el oscuro. */
+  --panel: #244737;
+  --panel-texto: #e8d6b8;
+  --panel-suave: #cfc7b0;
+  --panel-acento: #a3ce84;
+  --panel-acento-fuerte: #dff69e;
+  --panel-contraste: #091f13;
+  --panel-borde: #3b6150;
+
+  /* La franja verde hoja de detrás de las láminas. Sólo lleva texto oscuro: el
+     crema sobre este verde no llega al contraste mínimo. */
+  --banda: #639863;
+  --banda-texto: #091f13;
+
+  --pie: #091f13;
 
   /* Espaciado, en una escala corta: elegir entre seis valores es más rápido y
      sale más parejo que inventar un número cada vez. */
@@ -27,6 +48,10 @@
   --e-6: 4rem;
 
   --radio: 0.75rem;
+  --radio-grande: 1.75rem;
+  /* La curva de las láminas, como el arco de los posteos. Crece con la
+     pantalla pero nunca se come el texto: el relleno vertical la cubre. */
+  --curva: clamp(3rem, 20vw, 16rem);
   --ancho-max: 68rem;
   --margen: var(--e-3);
   --alto-barra: 3.5rem;
@@ -36,20 +61,26 @@
   --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* La paleta oscura redefine los mismos nombres. Nada de negro y blanco puros:
-   el texto blanco sobre negro deja un halo que cansa al leer. */
+/* La paleta oscura redefine los mismos nombres: el verde casi negro del fondo
+   del logo en lugar del papel crema. Nada de negro y blanco puros: el texto
+   blanco sobre negro deja un halo que cansa al leer. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo: #10141a;
-    --fondo-alto: #171d25;
-    --texto: #e7ebef;
-    --texto-suave: #a9b3bf;
-    --acento: #6fc7e4;
-    --acento-fuerte: #9ad9ee;
-    --acento-contraste: #0b1116;
-    --borde: #2b3441;
-    --foco: #8ed3ec;
+    --fondo: #091f13;
+    --fondo-alto: #0f2a1d;
+    --texto: #e8d6b8;
+    --texto-suave: #b8c1ad;
+    --acento: #a3ce84;
+    --acento-fuerte: #dff69e;
+    --acento-contraste: #091f13;
+    --borde: #2b4135;
+    --foco: #dff69e;
     --sombra: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+
+    /* El verde hoja encandila de noche: la franja pasa a un verde apagado y el
+       texto de encima, a crema. */
+    --banda: #1b3a2a;
+    --banda-texto: #e8d6b8;
   }
 }
 
@@ -82,7 +113,9 @@ body {
 }
 
 h1, h2, h3 {
-  line-height: 1.2;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   margin: 0 0 var(--e-3);
 }
@@ -163,7 +196,8 @@ ul {
      controles del sitio. */
   min-height: 2.75rem;
   border: 1px solid var(--borde);
-  border-radius: var(--radio);
+  /* Redondeados del todo, como los círculos y arcos de la marca. */
+  border-radius: 999px;
   background: var(--fondo-alto);
   color: var(--texto);
   font: inherit;
@@ -180,13 +214,29 @@ ul {
   background: var(--acento);
   border-color: var(--acento);
   color: var(--acento-contraste);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .boton--principal:hover {
   background: var(--acento-fuerte);
   border-color: var(--acento-fuerte);
   color: var(--acento-contraste);
+}
+
+/* Lámina oscura: adentro, los mismos nombres de variables apuntan a los
+   colores del panel, así botones, enlaces y foco se acomodan solos sin una
+   regla más por cada uno. */
+.panel {
+  --texto: var(--panel-texto);
+  --texto-suave: var(--panel-suave);
+  --acento: var(--panel-acento);
+  --acento-fuerte: var(--panel-acento-fuerte);
+  --acento-contraste: var(--panel-contraste);
+  --fondo-alto: var(--panel);
+  --borde: var(--panel-borde);
+  --foco: var(--panel-acento-fuerte);
+  background: var(--panel);
+  color: var(--texto);
 }
 
 /* Para lo que tiene que leer un lector de pantalla pero no se muestra. */

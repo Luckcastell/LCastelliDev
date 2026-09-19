@@ -51,8 +51,8 @@ estilos/
 └── carrusel.css    # el carrusel de servicios
 scripts/
 ├── navegacion.js   # marca el enlace de la sección visible
-└── carrusel.js     # flechas, puntos, rotación y sus frenos
-imagenes/           # favicon, retrato, imagen para compartir
+└── carrusel.js     # puntos, rotación y sus frenos
+imagenes/           # favicon (también logo de la barra), retrato, imagen para compartir
 robots.txt, 404.html
 ```
 
@@ -112,8 +112,7 @@ pueda publicar por accidente:
 3. **Valores obviamente falsos**: `mailto:PENDIENTE@ejemplo.com`,
    `https://wa.me/PENDIENTE`, `https://PENDIENTE-DOMINIO/`. Un enlace roto es
    mucho mejor que un teléfono equivocado que parezca de verdad.
-4. **Nombres de archivo que avisan**: `retrato-PENDIENTE.webp`,
-   `og-compartir-PENDIENTE.jpg`.
+4. **Nombres de archivo que avisan**: `og-compartir-PENDIENTE.jpg`.
 
 Al completar un texto, borrar también su comentario de especificación.
 
