@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+  Datos del sitio — COMPLETAR AL PUBLICAR
+  Igual que en index.html: la única dirección absoluta de esta página es el
+  canonical. Todo lo demás es relativo y sin barra inicial, así la página anda
+  tanto en la raíz de un dominio como en un subdirectorio.
+-->
+<title>Calcular un presupuesto — Luca Castelli</title>
+<meta name="description" content="Calculadora orientativa para tener una idea de cuánto puede salir tu página, tu tienda online o tu sistema de gestión. No es un precio cerrado.">
+<link rel="canonical" href="https://PENDIENTE-DOMINIO/presupuesto.html">
+
+<meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#091f13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="estilos/base.css">
+<link rel="stylesheet" href="estilos/secciones.css">
+</head>
+
+<body>
+<a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="barra__interior contenedor">
+    <a class="barra__marca" href="index.html">
+      <img class="barra__logo" src="imagenes/favicon.svg" width="32" height="32" alt="">
+      Luca Castelli
+    </a>
+    <nav class="barra__nav" aria-label="Principal">
+      <ul class="barra__lista">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#zona">Dónde trabajo</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="seccion" aria-labelledby="titulo-presupuesto">
+    <div class="contenedor">
+      <h1 id="titulo-presupuesto">Calculá tu presupuesto</h1>
+      <p class="seccion__bajada">Elegí qué necesitás y te doy un número aproximado, para que sepas con qué te vas a encontrar antes de escribirme.</p>
+
+      <p class="aviso">Este número no es un precio cerrado ni un compromiso: es una guía de lo que probablemente salga tu sistema. El precio de verdad lo acordamos después de hablar, cuando vea cómo trabaja tu negocio y qué necesitás.</p>
+
+      <!-- PENDIENTE (calculadora): acá va el cálculo. Para armarlo hacen falta
+           tus precios: cuánto sale cada servicio de base, qué agrega cada
+           opción —cantidad de productos, medios de pago, cuentas de usuario,
+           informes— y si el número se muestra como monto fijo o como rango.
+           Decidir también en qué moneda se muestra y cada cuánto se actualiza.
+           Hasta tener esos datos no se inventa nada: un precio de relleno es
+           peor que no tener la calculadora, porque el visitante lo toma por
+           bueno y después el presupuesto real no se parece en nada. -->
+      <p>[[CALCULADORA: preguntas, precios y cómo se muestra el resultado]]</p>
+
+      <p><a class="boton boton--principal" href="index.html#contacto">Mejor escribime y lo vemos juntos</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie panel">
+  <div class="contenedor pie__interior">
+    <p>© <span id="anio">2026</span> Luca Castelli</p>
+    <p><a href="index.html">Volver al inicio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

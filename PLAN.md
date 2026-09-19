@@ -25,8 +25,9 @@ saber de sistemas, y que escribir sea un solo toque.
 
 ## 3. Estructura
 
-Una sola página, cuatro secciones con ancla: `#inicio`, `#zona`,
-`#servicios`, `#contacto`. El árbol de archivos está en `CLAUDE.md`.
+Una página con cinco secciones con ancla: `#inicio`, `#zona`, `#servicios`,
+`#presupuesto`, `#contacto`, más `presupuesto.html`, que es la calculadora. El
+árbol de archivos está en `CLAUDE.md`.
 
 ## 4. Fases
 
@@ -60,6 +61,11 @@ inventarlos es peor que no ponerlo.
 dónde publicar, subirlo, completar las cuatro direcciones absolutas y mandarse el
 enlace por WhatsApp para ver cómo queda la vista previa.
 
+**Fase 5b — Calculadora de presupuestos. PENDIENTE.** `presupuesto.html` ya
+está armada, con la advertencia de que el número es orientativo y el enlace
+desde la sección Presupuesto. Falta el cálculo en sí, que necesita los precios
+de Luca (ver §5).
+
 **Fase 6 — Más adelante, si hace falta.** Sección de trabajos hechos o
 testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
@@ -69,6 +75,9 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
 - **Hero**: el título de una línea. La bajada, los cinco servicios
   y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
+- **Precios para la calculadora**: cuánto sale cada servicio de base, qué
+  agrega cada opción, si el resultado es un monto o un rango, en qué moneda y
+  cada cuánto se actualiza.
 - **Contacto**: el mail, el número de WhatsApp con código de país, y una frase
   invitando a escribir.
 - **Pie**: qué va además del nombre y el año.

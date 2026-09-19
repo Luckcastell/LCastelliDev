@@ -235,6 +235,20 @@
   }
 }
 
+/* ---- presupuesto ------------------------------------------------------- */
+
+/* La advertencia de que el número es orientativo. Se despega del resto con el
+   borde al costado, porque es lo único que no se puede pasar por alto. */
+.aviso {
+  max-width: 60ch;
+  margin-block: var(--e-4);
+  padding: var(--e-3) var(--e-4);
+  border-inline-start: 0.25rem solid var(--acento);
+  border-radius: 0 var(--radio) var(--radio) 0;
+  background: var(--fondo-alto);
+  color: var(--texto-suave);
+}
+
 /* ---- contacto ---------------------------------------------------------- */
 
 .contacto {

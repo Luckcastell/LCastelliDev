@@ -44,7 +44,8 @@ emulador del navegador no reproduce ni el enganche ni la inercia del dedo.
 ## Estructura
 
 ```
-index.html          # la página entera: cinco secciones con anclas
+index.html          # la página principal: cinco secciones con anclas
+presupuesto.html    # la calculadora de presupuestos, todavía por armar
 estilos/
 ├── base.css        # variables, las dos paletas, tipografía, botones, foco
 ├── secciones.css   # barra, hero, dónde trabajo, contacto, pie
@@ -80,7 +81,7 @@ que encadena pedidos en lugar de hacerlos juntos.
 - **Todos los colores salen de variables** de `base.css`. Así la paleta oscura es
   un bloque de veinte líneas y no una copia del sitio entero.
 - **Los identificadores de ancla son dirección pública**: `#inicio`, `#zona`,
-  `#servicios`, `#contacto`. Renombrarlos rompe los enlaces que Luca ya
+  `#servicios`, `#presupuesto`, `#contacto`. Renombrarlos rompe los enlaces que Luca ya
   haya mandado por WhatsApp.
 - **Toda imagen lleva `width` y `height`**, aunque el CSS la redimensione: es lo
   que reserva el lugar y evita que el texto salte mientras carga.
@@ -114,6 +115,10 @@ pueda publicar por accidente:
    mucho mejor que un teléfono equivocado que parezca de verdad.
 4. **Nombres de archivo que avisan**: `og-compartir-PENDIENTE.jpg`.
 
+La calculadora de `presupuesto.html` entra en el punto 1: hasta que Luca no
+defina sus precios no se inventa ninguno, porque el visitante toma por bueno
+el número que ve.
+
 Al completar un texto, borrar también su comentario de especificación.
 
 ## Trampas conocidas
@@ -143,7 +148,9 @@ Al completar un texto, borrar también su comentario de especificación.
 ## Decisiones cerradas (no reabrir sin que Luca lo pida)
 
 - HTML, CSS y JavaScript a mano, sin dependencias ni compilación.
-- Una sola página con anclas, no varias páginas.
+- Una sola página con anclas para presentarse. La única excepción es
+  `presupuesto.html`, que Luca pidió aparte porque la calculadora no entra en
+  una sección y se abre sola.
 - Todo en español rioplatense.
 - Sitio agnóstico del hosting.
 - Carrusel con `scroll-snap` y JavaScript sólo como mejora, no un carrusel
