@@ -47,8 +47,7 @@ marcado (ver §5).
 
 **Fase 3 — Carrusel. HECHA.** Las cinco tarjetas de servicios con `scroll-snap`,
 usables sin JavaScript; puntos centrados y rotación cada 15 s como agregado, sin
-flechas ni botón de pausa. La vía es angosta y va centrada: con más de dos
-tarjetas a la vista, las últimas se quedan sin parada propia. La rotación no
+flechas ni botón de pausa. La rotación no
 arranca si las tarjetas ya entran todas en pantalla, ni con movimiento reducido; frena con el puntero encima, con
 el foco adentro o con la pestaña oculta, y se detiene del todo al tocar un punto.
 

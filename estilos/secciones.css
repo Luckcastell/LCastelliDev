@@ -109,16 +109,6 @@
   max-width: 60ch;
 }
 
-/* Servicios: el carrusel angosto va al medio de la franja, y el título y la
-   bajada lo acompañan, como en los posteos. */
-.seccion--centrada {
-  text-align: center;
-}
-
-.seccion--centrada .seccion__bajada {
-  margin-inline: auto;
-}
-
 /* ---- lámina con arco --------------------------------------------------- */
 
 /* La forma de los posteos: pegada a un borde de la pantalla y terminada en

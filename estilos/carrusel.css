@@ -6,14 +6,9 @@
    JavaScript sigue siendo usable. `scripts/carrusel.js` sólo agrega los puntos y
    la rotación. */
 
-/* La vía es angosta a propósito, aunque la franja sea ancha: con más de dos
-   tarjetas a la vista, las últimas no pueden llegar al borde izquierdo —no hay
-   más para desplazar— y se quedan sin parada propia. Con este ancho entra una
-   tarjeta y el borde de la siguiente, y cada punto lleva a la suya. */
 .carrusel {
   position: relative;
-  width: min(100%, 33rem);
-  margin: var(--e-4) auto 0;
+  margin-top: var(--e-4);
 }
 
 .carrusel__via {
