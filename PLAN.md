@@ -25,8 +25,8 @@ saber de sistemas, y que escribir sea un solo toque.
 
 ## 3. Estructura
 
-Una sola página, cinco secciones con ancla: `#inicio`, `#sobre-mi`,
-`#servicios`, `#zona`, `#contacto`. El árbol de archivos está en `CLAUDE.md`.
+Una sola página, cuatro secciones con ancla: `#inicio`, `#zona`,
+`#servicios`, `#contacto`. El árbol de archivos está en `CLAUDE.md`.
 
 ## 4. Fases
 
@@ -40,10 +40,10 @@ secciones. `base.css` con las variables y las dos paletas.
 en el celular se desplaza de costado en vez de esconderse detrás de un botón.
 `scroll-padding-top` para que el título no quede tapado. Pie y contenedor.
 
-**Fase 2 — Contenido. HECHA la estructura, PENDIENTE el texto.** Hero, Sobre mí,
-Dónde trabajo —Caballito y Flores, toda CABA, y virtual para el resto—, Contacto
-con enlaces a mail y WhatsApp, y pie. Todo lo que Luca tiene que definir está
-marcado (ver §5).
+**Fase 2 — Contenido. HECHA la estructura, PENDIENTE el texto.** Hero, con la
+presentación que antes estaba en Sobre mí; Dónde trabajo —Caballito y Flores,
+toda CABA, y virtual para el resto—; Contacto con enlaces a mail y WhatsApp, y
+pie. Todo lo que Luca tiene que definir está marcado (ver §5).
 
 **Fase 3 — Carrusel. HECHA.** Las cinco tarjetas de servicios con `scroll-snap`,
 usables sin JavaScript; puntos centrados y rotación cada 15 s como agregado, sin
@@ -67,7 +67,7 @@ testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
 Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
-- **Hero**: el título de una línea. La bajada, Sobre mí, los cinco servicios
+- **Hero**: el título de una línea. La bajada, los cinco servicios
   y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
 - **Contacto**: el mail, el número de WhatsApp con código de país, y una frase
   invitando a escribir.

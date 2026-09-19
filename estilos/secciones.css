@@ -204,17 +204,6 @@
   }
 }
 
-/* ---- sobre mí ---------------------------------------------------------- */
-
-/* Grande y en negrita, como el texto de presentación de los posteos: son
-   cuatro oraciones y tienen que leerse de un vistazo. */
-.sobre-mi__texto {
-  max-width: 40ch;
-  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.45;
-}
-
 /* ---- dónde trabajo ----------------------------------------------------- */
 
 .zona {

@@ -79,8 +79,8 @@ que encadena pedidos en lugar de hacerlos juntos.
   que es el único lugar a tocar al publicar.
 - **Todos los colores salen de variables** de `base.css`. Así la paleta oscura es
   un bloque de veinte líneas y no una copia del sitio entero.
-- **Los identificadores de ancla son dirección pública**: `#inicio`, `#sobre-mi`,
-  `#servicios`, `#zona`, `#contacto`. Renombrarlos rompe los enlaces que Luca ya
+- **Los identificadores de ancla son dirección pública**: `#inicio`, `#zona`,
+  `#servicios`, `#contacto`. Renombrarlos rompe los enlaces que Luca ya
   haya mandado por WhatsApp.
 - **Toda imagen lleva `width` y `height`**, aunque el CSS la redimensione: es lo
   que reserva el lugar y evita que el texto salte mientras carga.
