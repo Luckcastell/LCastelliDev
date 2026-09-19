@@ -62,9 +62,25 @@
   // ---- moverse ----------------------------------------------------------
 
   var actual = 0;
+  // A qué tarjeta se pidió ir. Hace falta porque las últimas comparten el tope
+  // del recorrido: al pasar de la anteúltima a la última no se mueve nada, y
+  // sin esto el punto se quedaría clavado y la rotación se saltearía una.
+  var intencion = 0;
+
+  function tope() {
+    return via.scrollWidth - via.clientWidth;
+  }
+
+  // Adonde termina de verdad el pedido de ir a una tarjeta, ya recortado por
+  // el tope del recorrido.
+  function destinoDe(indice) {
+    return Math.min(posicionDe(indice), tope());
+  }
 
   function irA(indice) {
-    via.scrollTo({ left: posicionDe((indice + tarjetas.length) % tarjetas.length), behavior: comoDesplazar() });
+    intencion = (indice + tarjetas.length) % tarjetas.length;
+    marcar(intencion);
+    via.scrollTo({ left: destinoDe(intencion), behavior: comoDesplazar() });
   }
 
   function marcar(indice) {
@@ -78,6 +94,8 @@
   // Cuál se está viendo se pregunta mirando, no llevando la cuenta: el dedo y
   // la rueda mueven el carrusel sin avisar. Es la tarjeta más cerca del borde
   // izquierdo, salvo en el tope: ahí la última no puede llegar al borde.
+  // Si el carrusel está donde lo dejó el último pedido, se respeta ese pedido:
+  // es la única forma de distinguir dos tarjetas que comparten el tope.
   function cualSeVe() {
     if (via.scrollLeft >= via.scrollWidth - via.clientWidth - 1) return tarjetas.length - 1;
     var mejor = 0;
@@ -95,11 +113,12 @@
     pendiente = true;
     window.requestAnimationFrame(function () {
       pendiente = false;
-      marcar(cualSeVe());
+      marcar(Math.abs(destinoDe(intencion) - via.scrollLeft) <= 2 ? intencion : cualSeVe());
     });
   }, { passive: true });
 
-  marcar(cualSeVe());
+  intencion = cualSeVe();
+  marcar(intencion);
 
   // ---- rotación ---------------------------------------------------------
 

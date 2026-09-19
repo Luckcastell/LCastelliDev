@@ -24,7 +24,13 @@
   padding-block: var(--e-3);
   /* Lugar para que el contorno del foco no quede cortado por el recorte. */
   padding-inline: 2px;
-  scrollbar-width: thin;
+  /* Sin barra de desplazamiento: se mueve solo, con los puntos o con el dedo,
+     y la barra sólo ensuciaba la franja. */
+  scrollbar-width: none;
+}
+
+.carrusel__via::-webkit-scrollbar {
+  display: none;
 }
 
 /* Cada tarjeta es una lámina como las de los posteos de servicios: verde
@@ -78,7 +84,7 @@
 .carrusel__puntos {
   display: flex;
   justify-content: center;
-  gap: var(--e-1);
+  gap: var(--e-2);
   margin-top: var(--e-3);
 }
 
@@ -101,10 +107,10 @@
 /* El punto que se ve es chico, pero lo que se toca son 44 px. */
 .carrusel__punto::before {
   content: "";
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
-  border: 1px solid var(--texto-suave);
+  border: 2px solid var(--texto-suave);
 }
 
 .carrusel__punto[aria-current="true"]::before {
