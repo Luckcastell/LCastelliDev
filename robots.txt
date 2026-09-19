@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap: cuando haya dominio, y sólo si el sitio crece a varias páginas.
+# Con una sola no aporta nada.

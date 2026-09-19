@@ -1,0 +1,8 @@
+# Capturas que se pegan en la charla con Claude Code.
+Imagen pegada*.png
+
+# Archivos temporales del sistema y de los editores.
+.DS_Store
+*~
+*.swp
+.vscode/

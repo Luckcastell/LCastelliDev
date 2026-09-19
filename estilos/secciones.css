@@ -1,0 +1,219 @@
+/* La barra, el hero y cada sección. Sólo maquetación: los colores salen de las
+   variables de base.css, así el modo oscuro no necesita ni una regla acá. */
+
+/* ---- barra de navegación ---------------------------------------------- */
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--fondo) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+}
+
+.barra__interior {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--alto-barra);
+}
+
+.barra__marca {
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Sin menú hamburguesa: en el celular la lista se desplaza de costado. Son
+   cinco etiquetas cortas, y así no hay botón que abrir, foco que atrapar ni
+   Escape que atender. */
+.barra__nav {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-inline-start: auto;
+}
+
+.barra__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.barra__lista {
+  display: flex;
+  gap: var(--e-1);
+}
+
+.barra__lista a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--e-2);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.barra__lista a:hover {
+  color: var(--acento-fuerte);
+  background: var(--fondo-alto);
+}
+
+/* La sección que se está viendo. La marca navegacion.js; sin JavaScript no se
+   pierde nada, sólo esta ayuda visual. */
+.barra__lista a[aria-current="true"] {
+  color: var(--acento-fuerte);
+  box-shadow: inset 0 -2px 0 var(--acento);
+}
+
+/* ---- secciones --------------------------------------------------------- */
+
+.seccion {
+  padding-block: var(--e-6);
+  scroll-margin-top: calc(var(--alto-barra) + var(--e-3));
+}
+
+.seccion--alterna {
+  background: var(--fondo-alto);
+  border-block: 1px solid var(--borde);
+}
+
+.seccion__bajada {
+  color: var(--texto-suave);
+  max-width: 60ch;
+}
+
+.texto-largo {
+  max-width: 65ch;
+}
+
+/* ---- hero -------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  align-items: flex-start;
+}
+
+.hero__bajada {
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+  max-width: 55ch;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+.hero__retrato {
+  width: min(100%, 20rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+}
+
+@media (min-width: 40em) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero__texto {
+    flex: 1 1 28rem;
+  }
+}
+
+/* ---- dónde trabajo ----------------------------------------------------- */
+
+.zona {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.zona__caso {
+  padding: var(--e-4);
+  background: var(--fondo-alto);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.zona__caso h3 {
+  margin-bottom: var(--e-2);
+}
+
+.zona__caso p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+@media (min-width: 40em) {
+  .zona {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* En la sección alterna, las tarjetas van al revés para que se distingan. */
+.seccion--alterna .zona__caso {
+  background: var(--fondo);
+}
+
+/* ---- contacto ---------------------------------------------------------- */
+
+.contacto {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 34rem;
+}
+
+.contacto li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  align-items: flex-start;
+}
+
+.contacto__dato {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.contacto__aparte {
+  font-weight: 400;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@media (min-width: 40em) {
+  .contacto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- pie --------------------------------------------------------------- */
+
+.pie {
+  padding-block: var(--e-5);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.pie__interior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-4);
+  justify-content: space-between;
+}
+
+.pie p {
+  margin: 0;
+}

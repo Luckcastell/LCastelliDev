@@ -1,0 +1,140 @@
+/* El carrusel de servicios.
+
+   La fuente de verdad es el propio contenedor que se desplaza: con `scroll-snap`
+   el dedo, la rueda y el teclado ya funcionan, las cuatro tarjetas están siempre
+   en el documento —así que el lector de pantalla las lee todas, en orden— y sin
+   JavaScript sigue siendo usable. `scripts/carrusel.js` sólo agrega las flechas,
+   los puntos y la rotación. */
+
+.carrusel {
+  position: relative;
+  margin-top: var(--e-4);
+}
+
+.carrusel__via {
+  display: flex;
+  gap: var(--e-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Sin esto, al llegar al final del carrusel el gesto sigue de largo y el
+     navegador se va para atrás en el historial. */
+  overscroll-behavior-x: contain;
+  padding-block: var(--e-2);
+  /* Lugar para que el contorno del foco no quede cortado por el recorte. */
+  padding-inline: 2px;
+  scrollbar-width: thin;
+}
+
+.tarjeta {
+  /* Con 85 % del ancho se asoma el borde de la tarjeta siguiente: es lo que le
+     dice al dedo que hay más para el costado. */
+  flex: 0 0 min(85%, 20rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta__titulo {
+  margin: 0;
+}
+
+.tarjeta__texto {
+  flex: 1;
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.tarjeta__enlace {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---- controles, que crea carrusel.js ----------------------------------- */
+
+.carrusel__controles {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+  flex-wrap: wrap;
+}
+
+.carrusel__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Cuadrado y de 44 px: el tamaño mínimo para tocar sin errar. */
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--fondo-alto);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.carrusel__boton:hover:not(:disabled) {
+  border-color: var(--acento);
+  color: var(--acento-fuerte);
+}
+
+.carrusel__boton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.carrusel__pausa {
+  width: auto;
+  padding-inline: var(--e-3);
+  border-radius: var(--radio);
+  margin-inline-start: auto;
+}
+
+.carrusel__puntos {
+  display: flex;
+  gap: var(--e-1);
+}
+
+.carrusel__punto {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* El punto que se ve es chico, pero lo que se toca son 44 px. */
+.carrusel__punto::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 1px solid var(--texto-suave);
+}
+
+.carrusel__punto[aria-current="true"]::before {
+  background: var(--acento);
+  border-color: var(--acento);
+}
+
+@media (min-width: 40em) {
+  .tarjeta {
+    flex-basis: 18rem;
+  }
+}

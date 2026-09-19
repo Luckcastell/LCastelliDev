@@ -1,0 +1,202 @@
+/* Cimientos: variables, las dos paletas, tipografía y lo que usa todo el sitio.
+   El orden de los <link> en index.html es la cascada; las variables viven acá y
+   en ningún otro lado, así la paleta oscura es un bloque y no una copia del
+   sitio entero. */
+
+:root {
+  /* Colores, con nombres de para qué sirven y no de qué color son: cambiar la
+     paleta es reescribir estos valores, no buscar «azul» por todo el CSS. */
+  --fondo: #f7f8fa;
+  --fondo-alto: #ffffff;
+  --texto: #1a1f26;
+  --texto-suave: #4d5560;
+  --acento: #10556b;
+  --acento-fuerte: #0c4152;
+  --acento-contraste: #ffffff;
+  --borde: #d6dbe1;
+  --foco: #0b6d8c;
+  --sombra: 0 1px 2px rgb(16 31 38 / 8%), 0 8px 24px rgb(16 31 38 / 6%);
+
+  /* Espaciado, en una escala corta: elegir entre seis valores es más rápido y
+     sale más parejo que inventar un número cada vez. */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 1rem;
+  --e-4: 1.5rem;
+  --e-5: 2.5rem;
+  --e-6: 4rem;
+
+  --radio: 0.75rem;
+  --ancho-max: 68rem;
+  --margen: var(--e-3);
+  --alto-barra: 3.5rem;
+
+  /* Sin fuentes externas: ningún pedido a un tercero, nada que esperar y
+     ningún dato del visitante fuera del sitio. Las del sistema ya se ven bien. */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* La paleta oscura redefine los mismos nombres. Nada de negro y blanco puros:
+   el texto blanco sobre negro deja un halo que cansa al leer. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #10141a;
+    --fondo-alto: #171d25;
+    --texto: #e7ebef;
+    --texto-suave: #a9b3bf;
+    --acento: #6fc7e4;
+    --acento-fuerte: #9ad9ee;
+    --acento-contraste: #0b1116;
+    --borde: #2b3441;
+    --foco: #8ed3ec;
+    --sombra: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Con la barra fija, sin esto el título de la sección queda tapado al llegar
+     desde un ancla. Es la trampa número uno de una página de una sola hoja. */
+  scroll-padding-top: calc(var(--alto-barra) + var(--e-3));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0 0 var(--e-3);
+}
+
+/* Tamaños fluidos: dos breakpoints alcanzan para el resto del sitio. */
+h1 { font-size: clamp(1.9rem, 1.4rem + 2.4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin: 0 0 var(--e-3);
+}
+
+a {
+  color: var(--acento);
+}
+
+a:hover {
+  color: var(--acento-fuerte);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Foco visible en todo lo que se pueda enfocar. Nunca quitar el contorno sin
+   poner otra cosa en su lugar: es lo único que ve quien navega con teclado. */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.contenedor {
+  width: min(100% - 2 * var(--margen), var(--ancho-max));
+  margin-inline: auto;
+  /* El notch del celular se come el borde si no se lo tiene en cuenta. */
+  padding-inline: max(0px, env(safe-area-inset-left));
+}
+
+/* Primer elemento de la página: aparece sólo al llegar con el teclado, y evita
+   tener que tabular la barra entera en cada visita. */
+.saltar-al-contenido {
+  position: absolute;
+  left: var(--e-3);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--e-2) var(--e-3);
+  background: var(--fondo-alto);
+  color: var(--texto);
+  border: 2px solid var(--foco);
+  border-radius: var(--radio);
+  text-decoration: none;
+  transition: top 120ms ease-out;
+}
+
+.saltar-al-contenido:focus-visible {
+  top: var(--e-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saltar-al-contenido {
+    transition: none;
+  }
+}
+
+.boton {
+  display: inline-block;
+  padding: var(--e-2) var(--e-4);
+  /* 44 px de alto mínimo: es el tamaño de un dedo, y vale para todos los
+     controles del sitio. */
+  min-height: 2.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo-alto);
+  color: var(--texto);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--acento);
+  color: var(--acento-fuerte);
+}
+
+.boton--principal {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-contraste);
+  font-weight: 600;
+}
+
+.boton--principal:hover {
+  background: var(--acento-fuerte);
+  border-color: var(--acento-fuerte);
+  color: var(--acento-contraste);
+}
+
+/* Para lo que tiene que leer un lector de pantalla pero no se muestra. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
