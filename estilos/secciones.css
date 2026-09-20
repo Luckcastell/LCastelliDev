@@ -308,9 +308,10 @@
   font-weight: 700;
 }
 
+/* En vertical: quedan como una columna de atajos al costado de los datos. */
 .atajos {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--e-3);
 }
 
