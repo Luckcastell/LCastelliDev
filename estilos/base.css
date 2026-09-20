@@ -159,8 +159,9 @@ ul {
 .contenedor {
   width: min(100% - 2 * var(--margen), var(--ancho-max));
   margin-inline: auto;
-  /* El notch del celular se come el borde si no se lo tiene en cuenta. */
-  padding-inline: max(0px, env(safe-area-inset-left));
+  /* El notch del celular se come el borde si no se lo tiene en cuenta. Hace
+     falta `viewport-fit=cover` en el <meta viewport> para que esto valga algo. */
+  padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right));
 }
 
 /* Primer elemento de la página: aparece sólo al llegar con el teclado, y evita

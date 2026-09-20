@@ -1,11 +1,79 @@
-/* Marca en la barra el enlace de la sección que se está viendo.
+/* Las dos cosas que hace la barra: abrirse y cerrarse en el celular, y marcar
+ * la sección que se está viendo.
  *
- * Es una ayuda y nada más: sin JavaScript la barra funciona igual, sólo que sin
- * resaltado. Script clásico y no módulo, para que el index abra con doble clic.
+ * Las dos son mejoras. El botón de menú lo crea este archivo, así que sin
+ * JavaScript no aparece y la barra queda como estaba: una lista que se desplaza
+ * de costado. Script clásico y no módulo, para que el index abra con doble clic.
  */
 
 (function () {
   "use strict";
+
+  // ---- el menú del celular ----------------------------------------------
+
+  var barra = document.querySelector(".barra");
+  var nav = barra && barra.querySelector(".barra__nav");
+
+  if (barra && nav) {
+    var angosta = window.matchMedia("(max-width: 47.99em)");
+
+    nav.id = nav.id || "menu-principal";
+    barra.classList.add("barra--desplegable");
+
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "barra__boton";
+    boton.setAttribute("aria-controls", nav.id);
+    boton.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+      '<path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round"/></svg>';
+    barra.querySelector(".barra__interior").insertBefore(boton, nav);
+
+    function abierto() {
+      return barra.getAttribute("data-menu") === "abierto";
+    }
+
+    function mostrar(quiero) {
+      if (quiero) barra.setAttribute("data-menu", "abierto");
+      else barra.removeAttribute("data-menu");
+      boton.setAttribute("aria-expanded", quiero ? "true" : "false");
+      boton.setAttribute("aria-label", quiero ? "Cerrar el menú" : "Abrir el menú");
+    }
+
+    mostrar(false);
+
+    boton.addEventListener("click", function () {
+      mostrar(!abierto());
+    });
+
+    // Elegir un destino cierra el menú: si no, tapa justo la sección a la que
+    // se acaba de llegar.
+    nav.addEventListener("click", function (evento) {
+      if (evento.target.closest("a")) mostrar(false);
+    });
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape" && abierto()) {
+        mostrar(false);
+        boton.focus();
+      }
+    });
+
+    document.addEventListener("click", function (evento) {
+      if (abierto() && !barra.contains(evento.target)) mostrar(false);
+    });
+
+    // Al ensanchar la pantalla el menú deja de existir, y un estado abierto
+    // escondido en un atributo vuelve a aparecer al angostarla de nuevo.
+    var alCambiarDeAncho = function () {
+      if (!angosta.matches) mostrar(false);
+    };
+    if (angosta.addEventListener) angosta.addEventListener("change", alCambiarDeAncho);
+    else window.addEventListener("resize", alCambiarDeAncho);
+  }
+
+  // ---- la sección que se está viendo ------------------------------------
 
   if (!("IntersectionObserver" in window)) return;
 

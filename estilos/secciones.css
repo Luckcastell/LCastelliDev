@@ -40,9 +40,23 @@
   flex: none;
 }
 
-/* Sin menú hamburguesa: en el celular la lista se desplaza de costado. Son
-   cinco etiquetas cortas, y así no hay botón que abrir, foco que atrapar ni
-   Escape que atender. */
+/* El botón que abre el menú. Lo crea navegacion.js, así que sin JavaScript no
+   existe y la lista queda como antes: desplazándose de costado. */
+.barra__boton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo-alto);
+  color: var(--texto);
+  cursor: pointer;
+}
+
 .barra__nav {
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -80,6 +94,43 @@
 .barra__lista a[aria-current="true"] {
   background: var(--acento);
   color: var(--acento-contraste);
+}
+
+/* En el celular la barra se despliega para abajo. El desplegable cuelga de la
+   barra, que al ser pegajosa ya es el ancla de lo que va posicionado adentro. */
+@media (max-width: 47.99em) {
+  .barra--desplegable .barra__boton {
+    display: inline-flex;
+  }
+
+  .barra--desplegable .barra__nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: none;
+    margin: 0;
+    /* Si alguna vez son muchos enlaces, el menú se desplaza en vez de tapar
+       la pantalla entera. `svh` y no `vh`: en el celular `vh` miente. */
+    max-height: calc(100svh - var(--alto-barra));
+    overflow-y: auto;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+  }
+
+  .barra--desplegable[data-menu="abierto"] .barra__nav {
+    display: block;
+  }
+
+  .barra--desplegable .barra__lista {
+    flex-direction: column;
+    gap: var(--e-1);
+    padding: var(--e-2) var(--margen) var(--e-3);
+  }
+
+  .barra--desplegable .barra__lista a {
+    min-height: 3rem;
+  }
 }
 
 /* ---- secciones --------------------------------------------------------- */
@@ -351,6 +402,51 @@
   display: flex;
   flex-direction: column;
   gap: var(--e-3);
+}
+
+/* En el celular flotan en el borde de abajo a la derecha, a mano en cualquier
+   parte de la página: escribir tiene que ser un solo toque. */
+@media (max-width: 47.99em) {
+  .atajos {
+    position: fixed;
+    right: max(var(--e-3), env(safe-area-inset-right));
+    bottom: max(var(--e-3), env(safe-area-inset-bottom));
+    z-index: 60;
+    /* Los mismos colores estén adentro o afuera de una lámina oscura. */
+    --acento: var(--panel-acento);
+    --acento-contraste: var(--panel-contraste);
+    --borde: var(--panel-borde);
+  }
+
+  /* Un poco más chicos que en la sección: flotando tapan texto, y lo que se
+     toca sigue arriba de los 44 px. */
+  .atajos {
+    gap: var(--e-2);
+  }
+
+  .atajos .boton {
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+    box-shadow: var(--sombra);
+  }
+
+  /* Para que los botones flotantes no tapen el final de la página ni el
+     renglón del pie que les queda justo al lado. */
+  body {
+    padding-bottom: 5rem;
+  }
+
+  .pie__interior {
+    padding-inline-end: 3.75rem;
+  }
+}
+
+/* En las otras páginas los atajos existen sólo para flotar. */
+@media (min-width: 48em) {
+  .atajos--solo-celular {
+    display: none;
+  }
 }
 
 @media (min-width: 40em) {

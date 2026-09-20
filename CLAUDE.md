@@ -55,7 +55,7 @@ estilos/
 ├── presupuesto.css # la calculadora, sólo en presupuesto.html
 └── descuentos.css  # los colores y dibujos de las trece temporadas
 scripts/
-├── navegacion.js   # marca el enlace de la sección visible
+├── navegacion.js   # el menú del celular y el enlace de la sección visible
 ├── carrusel.js     # puntos, rotación y sus frenos
 ├── presupuesto.js  # el cálculo, y los precios en dólares
 ├── temporada.js    # qué temporada es hoy, y los trece textos
@@ -160,6 +160,13 @@ Al completar un texto, borrar también su comentario de especificación.
   quien navega con teclado.
 - **El navegador cachea el CSS** aunque el servidor no diga nada: al no ver un
   cambio, recargar con `Ctrl+Shift+R` antes de buscar el error en otro lado.
+- **`env(safe-area-inset-*)` vale cero** si el `<meta viewport>` no lleva
+  `viewport-fit=cover`. Las tres páginas lo llevan; el `404.html` no lo
+  necesita porque no tiene nada pegado a los bordes.
+- **Lo que flota tapa lo que hay debajo.** Los atajos de contacto son fijos en
+  el celular, así que el `<body>` lleva relleno abajo y el pie, a la derecha.
+  Cualquier cosa nueva pegada a ese borde hay que probarla con los botones
+  puestos.
 
 ## Decisiones cerradas (no reabrir sin que Luca lo pida)
 
@@ -171,7 +178,11 @@ Al completar un texto, borrar también su comentario de especificación.
 - Sitio agnóstico del hosting.
 - Carrusel con `scroll-snap` y JavaScript sólo como mejora, no un carrusel
   manejado enteramente por JavaScript.
-- Sin menú hamburguesa: en el celular la barra se desplaza de costado.
+- En el celular la barra se despliega desde un botón —Luca lo pidió el 20 de
+  septiembre de 2026, en reemplazo de la decisión anterior de no tener uno— y
+  los tres atajos de contacto flotan fijos abajo a la derecha. El botón lo crea
+  `navegacion.js`: sin JavaScript no aparece y la lista se desplaza de costado,
+  como antes.
 - Sin formulario de contacto: no hay servidor, y los enlaces a mail y WhatsApp
   abren la aplicación en el celular.
 - Sin botón de tema claro/oscuro: se sigue el del sistema.

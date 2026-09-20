@@ -39,7 +39,8 @@ Cada fase termina en algo que se puede abrir y mirar, con su commit.
 secciones. `base.css` con las variables y las dos paletas.
 
 **Fase 1 — Navegación y armazón. HECHA.** Barra fija con los cinco enlaces, que
-en el celular se desplaza de costado en vez de esconderse detrás de un botón.
+en el celular se despliega desde un botón, y sin JavaScript se desplaza de
+costado.
 `scroll-padding-top` para que el título no quede tapado. Pie y contenedor.
 
 **Fase 2 — Contenido. HECHA la estructura, PENDIENTE el texto.** Hero, con la
@@ -78,6 +79,12 @@ decoración —dos colores y un dibujo— en `descuentos.html`. Del 22/1 al 31/1
 del 22/10 al 31/10 no hay temporada: ahí se anuncia la que viene y el botón
 queda apagado.
 
+**Fase 5d — El celular. HECHA.** La barra se despliega desde un botón, con
+Escape y toque afuera para cerrar; los tres atajos de contacto flotan fijos
+abajo a la derecha en todas las páginas, y el pie y el `<body>` dejan lugar
+para que no tapen nada. El `<meta viewport>` lleva `viewport-fit=cover`, que es
+lo que hace que el relleno del notch valga algo.
+
 **Fase 6 — Más adelante, si hace falta.** Sección de trabajos hechos o
 testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
@@ -115,5 +122,6 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
 Están en `CLAUDE.md`, sección «Decisiones cerradas». En resumen: sin
 dependencias ni compilación, una sola página, todo en español, agnóstico del
-hosting, carrusel con `scroll-snap`, sin hamburguesa, sin formulario, sin botón
+hosting, carrusel con `scroll-snap`, menú desplegable sólo en el celular, sin
+formulario, sin botón
 de tema y sin fuentes externas.
