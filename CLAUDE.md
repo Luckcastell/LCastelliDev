@@ -7,8 +7,9 @@ de Buenos Aires. Le habla a negocios chicos —comercios de barrio, no empresas 
 tecnología—, así que el texto va sin vocabulario técnico y el sitio tiene que
 abrir rápido en un celular con señal mala.
 
-Una sola página con anclas, en HTML, CSS y JavaScript a mano. **Leer `PLAN.md`
-antes de escribir código**: ahí están las fases, lo que falta que defina Luca y
+Una página con anclas para presentarse, más dos aparte —la calculadora de
+presupuestos y los descuentos de temporada—, en HTML, CSS y JavaScript a mano.
+**Leer `PLAN.md` antes de escribir código**: ahí están las fases, lo que falta que defina Luca y
 las decisiones ya cerradas.
 
 ## Cómo responderme

@@ -76,13 +76,6 @@
   font-size: 1.05rem;
 }
 
-.campo__ayuda {
-  margin-bottom: var(--e-2);
-  color: var(--texto-suave);
-  font-size: 0.95rem;
-  max-width: 48ch;
-}
-
 .campo__numero {
   width: 100%;
   max-width: 12rem;

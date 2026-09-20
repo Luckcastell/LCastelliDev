@@ -57,6 +57,10 @@
   margin-block: var(--e-5);
   padding: var(--e-5);
   border-radius: var(--radio-grande);
+  /* La primera línea es el respaldo: sin `color-mix` —Chrome viejo, Safari
+     anterior al 16— el navegador descarta la regla entera, y el texto crema
+     quedaría sobre el fondo de la página. */
+  background: var(--panel);
   background:
     radial-gradient(120% 100% at 85% 0%, color-mix(in srgb, var(--temporada-2) 30%, transparent), transparent 60%),
     var(--panel);
@@ -117,10 +121,16 @@
   align-items: baseline;
   gap: var(--e-4);
   padding: var(--e-4);
+  /* El pastel de la temporada se pierde sobre el papel crema. Mezclado con el
+     color del texto se oscurece en el tema claro y se aclara en el oscuro, sin
+     una segunda lista de trece colores. */
+  --marca: color-mix(in srgb, var(--temporada, var(--acento)) 55%, var(--texto));
   background: var(--fondo-alto);
+  background: color-mix(in srgb, var(--marca) 10%, var(--fondo-alto));
   border: 1px solid var(--borde);
   border-radius: var(--radio-grande);
-  border-top: 0.4rem solid var(--temporada, var(--acento));
+  border-top: 0.4rem solid var(--acento);
+  border-top: 0.4rem solid var(--marca);
 }
 
 .descuento__numero {

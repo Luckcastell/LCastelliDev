@@ -7,6 +7,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--fondo);
   background: color-mix(in srgb, var(--fondo) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--borde);
@@ -145,6 +146,12 @@
   flex-direction: column;
   gap: var(--e-5);
   align-items: flex-start;
+}
+
+/* El título del hero es el <h1> de la página, pero se muestra del tamaño de un
+   <h2>: manda lo que se lee, no lo que mide. */
+.hero h1 {
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2.1rem);
 }
 
 .hero__nombre {
@@ -306,8 +313,11 @@
   text-decoration: none;
 }
 
+/* Un velo del acento y no `--fondo-alto`: adentro del panel esa variable es el
+   color del panel, así que el hover no se veía. */
 .dato__cuerpo--enlace:hover {
-  background: var(--fondo-alto);
+  background: var(--borde);
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
   color: var(--acento-fuerte);
 }
 
