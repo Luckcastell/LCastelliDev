@@ -251,40 +251,73 @@
 
 /* ---- contacto ---------------------------------------------------------- */
 
+/* Dos columnas: los datos, como en la tarjeta personal de Luca, y al lado los
+   mismos destinos en botones grandes. En el celular van uno abajo del otro. */
 .contacto {
   display: grid;
-  gap: var(--e-4);
-  max-width: 34rem;
+  gap: var(--e-5);
+  align-items: start;
   margin-top: var(--e-4);
 }
 
-.contacto li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-2);
-  align-items: flex-start;
+.datos {
+  display: grid;
+  gap: var(--e-1);
 }
 
-.contacto__dato {
-  color: var(--texto-suave);
-  font-size: 0.95rem;
+/* La fila entera es el enlace: en el celular, acertarle a una línea de texto
+   suelta es mucho más difícil que a una franja de 52 px. */
+.dato__cuerpo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 3.25rem;
+  padding: var(--e-2) var(--e-3) var(--e-2) var(--e-2);
+  border-radius: 999px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.dato__cuerpo--enlace:hover {
+  background: var(--fondo-alto);
+  color: var(--acento-fuerte);
+}
+
+.dato__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--acento-contraste);
+}
+
+.dato__dibujo {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.dato__texto {
+  min-width: 0;
   word-break: break-word;
 }
 
-.contacto__aparte {
-  font-weight: 400;
-  font-size: 0.9rem;
-  opacity: 0.85;
+.dato__etiqueta {
+  font-weight: 700;
 }
 
-.contacto__lugar {
-  margin-top: var(--e-4);
-  color: var(--texto-suave);
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
 }
 
 @media (min-width: 40em) {
   .contacto {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--e-6);
   }
 }
 

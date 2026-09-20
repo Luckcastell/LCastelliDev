@@ -217,6 +217,25 @@ ul {
   font-size: 1.15rem;
 }
 
+/* Botón redondo con dibujo y sin texto. Lo que dice va en aria-label: la
+   forma se entiende de un vistazo, pero un lector de pantalla necesita el
+   nombre. */
+.boton--icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.boton__dibujo {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
 .boton--principal {
   background: var(--acento);
   border-color: var(--acento);

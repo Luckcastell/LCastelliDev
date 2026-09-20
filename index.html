@@ -192,25 +192,47 @@
         <h2 id="titulo-contacto">Contacto</h2>
         <p class="seccion__bajada">Contame qué necesita tu negocio y te digo cómo lo resolvería. Preguntar no cuesta nada y no te compromete a nada.</p>
 
-        <ul class="contacto">
-          <li>
-            <a class="boton boton--principal" href="mailto:luca.castelli1010@gmail.com">
-              Escribirme un mail
-            </a>
-            <span class="contacto__dato">luca.castelli1010@gmail.com</span>
-          </li>
-          <li>
-            <!-- El número va sin +, sin espacios y sin guiones, con código de
-                 país y el 9; a la vista, en cambio, va como se lee. -->
-            <a class="boton boton--principal" href="https://wa.me/5491122521456"
-               target="_blank" rel="noopener">
-              Escribirme por WhatsApp <span class="contacto__aparte">(se abre WhatsApp)</span>
-            </a>
-            <span class="contacto__dato">+54 9 11 2252-1456</span>
-          </li>
-        </ul>
+        <div class="contacto">
+          <!-- Cada fila es el enlace entero, no sólo el dato: en el celular es
+               mucho más fácil de acertar que un texto suelto. -->
+          <ul class="datos">
+            <li class="dato">
+              <a class="dato__cuerpo dato__cuerpo--enlace" href="mailto:luca.castelli1010@gmail.com"><span class="dato__icono"><svg class="dato__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="5"/><path d="M9 18l23 17 23-17"/></svg></span>
+                <span class="dato__texto"><span class="dato__etiqueta">Mail:</span> luca.castelli1010@gmail.com</span></a>
+            </li>
+            <li class="dato">
+              <a class="dato__cuerpo dato__cuerpo--enlace" href="https://wa.me/5491122521456" target="_blank" rel="noopener"><span class="dato__icono"><svg class="dato__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 50.5A23 23 0 1 0 8 32c0 4.2 1.1 8.1 3.1 11.5L8 56z"/><path d="M24 22c-3 0-4 2-4 4.5 0 8.5 9.5 18 18 18 2.5 0 4.5-1 4.5-4l-5.5-3-3 3c-2.5-1.5-6.5-5.5-8-8l3-3z"/></svg></span>
+                <span class="dato__texto"><span class="dato__etiqueta">WhatsApp:</span> +54 9 11 2252-1456</span></a>
+            </li>
+            <li class="dato">
+              <a class="dato__cuerpo dato__cuerpo--enlace" href="tel:+5491122521456"><span class="dato__icono"><svg class="dato__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h9l4 12-6 4c2.8 6 7.8 11 14 14l4-6 12 4v9c0 2.2-1.8 4-4 4C29.6 51 13 34.4 13 14c0-2.2 1.8-4 3-4z"/></svg></span>
+                <span class="dato__texto"><span class="dato__etiqueta">Número de teléfono:</span> +54 9 11 2252-1456</span></a>
+            </li>
+            <li class="dato">
+              <span class="dato__cuerpo"><span class="dato__icono"><svg class="dato__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 57S49 40 49 27a17 17 0 1 0-34 0c0 13 17 30 17 30z"/><circle cx="32" cy="26" r="6"/></svg></span>
+                <span class="dato__texto"><span class="dato__etiqueta">Ubicación:</span> Flores, Ciudad Autónoma de Buenos Aires</span></span>
+            </li>
+          </ul>
 
-        <p class="contacto__lugar">Estoy en Flores, Ciudad Autónoma de Buenos Aires.</p>
+          <!-- Los mismos tres destinos, en grande y sin texto: el dibujo solo
+               alcanza, pero el nombre va igual en aria-label, que es lo que
+               lee el lector de pantalla y lo que muestra el globito. -->
+          <ul class="atajos">
+            <li><a class="boton boton--principal boton--icono" href="mailto:luca.castelli1010@gmail.com"
+                   aria-label="Escribirme un mail" title="Escribirme un mail"><svg class="boton__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="5"/><path d="M9 18l23 17 23-17"/></svg></a></li>
+            <li><a class="boton boton--principal boton--icono" href="https://wa.me/5491122521456" target="_blank" rel="noopener"
+                   aria-label="Escribirme por WhatsApp" title="Escribirme por WhatsApp"><svg class="boton__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 50.5A23 23 0 1 0 8 32c0 4.2 1.1 8.1 3.1 11.5L8 56z"/><path d="M24 22c-3 0-4 2-4 4.5 0 8.5 9.5 18 18 18 2.5 0 4.5-1 4.5-4l-5.5-3-3 3c-2.5-1.5-6.5-5.5-8-8l3-3z"/></svg></a></li>
+            <li><a class="boton boton--principal boton--icono" href="tel:+5491122521456"
+                   aria-label="Llamarme por teléfono" title="Llamarme por teléfono"><svg class="boton__dibujo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+                     fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h9l4 12-6 4c2.8 6 7.8 11 14 14l4-6 12 4v9c0 2.2-1.8 4-4 4C29.6 51 13 34.4 13 14c0-2.2 1.8-4 3-4z"/></svg></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
