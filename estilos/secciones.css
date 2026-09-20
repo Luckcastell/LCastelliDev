@@ -235,7 +235,35 @@
   }
 }
 
-/* ---- presupuesto ------------------------------------------------------- */
+/* ---- presupuesto y descuentos ------------------------------------------ */
+
+/* Dos sub-secciones al lado: la calculadora y los descuentos de temporada. */
+.dupla {
+  display: grid;
+  gap: var(--e-5);
+  align-items: start;
+}
+
+.dupla__columna h2 {
+  margin-bottom: var(--e-3);
+}
+
+/* El nombre de la temporada, arriba del texto, como el nombre en el hero. */
+.temporada__nombre {
+  margin-bottom: var(--e-2);
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48em) {
+  .dupla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-6);
+  }
+}
 
 /* La advertencia de que el número es orientativo. Se despega del resto con el
    borde al costado, porque es lo único que no se puede pasar por alto. */

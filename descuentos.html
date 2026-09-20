@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+  Datos del sitio — COMPLETAR AL PUBLICAR
+  Igual que en index.html: la única dirección absoluta de esta página es el
+  canonical. Todo lo demás es relativo y sin barra inicial.
+-->
+<title>Descuentos de temporada — Luca Castelli</title>
+<meta name="description" content="Descuentos de temporada en páginas web y sistemas de gestión: hasta 50 % con el pack de un año de seguro mensual, y 10 % más pagando en dólares.">
+<link rel="canonical" href="https://PENDIENTE-DOMINIO/descuentos.html">
+
+<meta name="theme-color" content="#f5efe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#091f13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="estilos/base.css">
+<link rel="stylesheet" href="estilos/secciones.css">
+<link rel="stylesheet" href="estilos/descuentos.css">
+
+<script src="scripts/temporada.js" defer></script>
+</head>
+
+<body class="temporada--fin-invierno">
+<a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="barra__interior contenedor">
+    <a class="barra__marca" href="index.html">
+      <img class="barra__logo" src="imagenes/favicon.svg" width="32" height="32" alt="">
+      Luca Castelli
+    </a>
+    <nav class="barra__nav" aria-label="Principal">
+      <ul class="barra__lista">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#zona">Dónde trabajo</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+        <li><a href="index.html#presupuesto">Presupuesto</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="seccion" aria-labelledby="titulo-descuentos">
+    <div class="contenedor">
+
+      <!-- El nombre, el texto, el dibujo y los colores los cambia
+           scripts/temporada.js según la fecha. Lo que está escrito acá es la
+           temporada del día en que se publicó: sin JavaScript se lee igual,
+           sólo que viejo. -->
+      <div class="cartel panel" id="cartel">
+        <svg class="cartel__motivo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"
+             fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <use id="cartel-motivo" href="#motivo-fin-invierno"></use>
+        </svg>
+        <div class="cartel__texto">
+          <p class="cartel__nombre" id="cartel-nombre">Fin del Invierno</p>
+          <h1 id="titulo-descuentos">Descuentos de temporada</h1>
+          <p class="cartel__bajada" id="cartel-texto">Se termina el invierno y con la primavera repunta la venta. Llegar con la página y el sistema andando es llegar con ventaja.</p>
+        </div>
+      </div>
+
+      <p class="aviso" id="cartel-espera" hidden>Ahora mismo no hay descuentos activos: estos son los que vuelven con la temporada que viene.</p>
+
+      <h2>Lo que estoy descontando</h2>
+
+      <ul class="descuentos">
+        <li class="descuento">
+          <p class="descuento__numero">50 %</p>
+          <p class="descuento__texto">Con la compra del pack de un año de seguro mensual, para el mantenimiento y los cambios que le vayan haciendo falta a tu página o sistema.</p>
+        </li>
+        <li class="descuento">
+          <p class="descuento__numero">30 %</p>
+          <p class="descuento__texto">Con la compra del pack de seis meses de seguro mensual, para ese mismo mantenimiento y esos mismos cambios.</p>
+        </li>
+        <li class="descuento">
+          <p class="descuento__numero">10 %</p>
+          <p class="descuento__texto">Más, que se suma al que elijas, si pagás en dólares.</p>
+        </li>
+      </ul>
+
+      <p class="aviso">Los descuentos se aplican sobre el precio de hacer la página o el sistema. Cuánto sale el seguro mensual y qué incluye te lo paso cuando hablemos, junto con el presupuesto detallado.</p>
+
+      <p class="acciones-pagina">
+        <a class="boton boton--principal boton--grande" href="index.html#contacto">Escribime y lo vemos juntos</a>
+        <a class="boton" href="presupuesto.html">Calcular un presupuesto</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie panel">
+  <div class="contenedor pie__interior">
+    <p>© <span id="anio">2026</span> Luca Castelli</p>
+    <p><a href="index.html">Volver al inicio</a></p>
+  </div>
+</footer>
+
+<!-- Los trece dibujos, uno por temporada. Van acá abajo, escondidos: así no
+     hacen ningún pedido más y el de la temporada se elige con un <use>. -->
+<svg class="simbolos" aria-hidden="true" focusable="false">
+  <symbol id="motivo-carnaval" viewBox="0 0 64 64"><path d="M5 22c9-5 19-5 27 0 8-5 18-5 27 0 0 13-7 22-15 22-6 0-10-5-12-9-2 4-6 9-12 9-8 0-15-9-15-22z"/><circle cx="18" cy="29" r="3"/><circle cx="46" cy="29" r="3"/><path d="M32 22v9"/></symbol>
+  <symbol id="motivo-fin-verano" viewBox="0 0 64 64"><circle cx="32" cy="24" r="9"/><path d="M32 6v4M32 38v4M10 24h4M50 24h4M17 9l3 3M47 9l-3 3"/><path d="M6 48c5 0 5 4 10 4s5-4 10-4 5 4 10 4 5-4 10-4 5 4 10 4"/><path d="M6 58c5 0 5 4 10 4s5-4 10-4 5 4 10 4 5-4 10-4 5 4 10 4"/></symbol>
+  <symbol id="motivo-inicio-otono" viewBox="0 0 64 64"><path d="M16 50C16 29 30 14 51 14c0 21-14 36-35 36z"/><path d="M51 14L14 51"/><path d="M40 22l-13 7M45 33l-15 5"/></symbol>
+  <symbol id="motivo-dia-trabajo" viewBox="0 0 64 64"><path d="M46 8a10 10 0 0 0-13 13L12 42a6 6 0 0 0 8 8l21-21a10 10 0 0 0 13-13l-7 7-6-1-1-6z"/><path d="M14 44l-4 10 10-4"/></symbol>
+  <symbol id="motivo-fin-otono" viewBox="0 0 64 64"><path d="M24 40c0-14 11-25 26-25 0 14-11 25-26 25z"/><path d="M50 15L24 40"/><path d="M8 48h18M12 56h24M6 40h8"/></symbol>
+  <symbol id="motivo-inicio-invierno" viewBox="0 0 64 64"><path d="M32 6v52M11 18l42 28M53 18L11 46"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6M12 28l2 8 8 1M52 36l-2-8-8-1M12 36l2-8 8-1M52 28l-2 8-8 1"/></symbol>
+  <symbol id="motivo-receso" viewBox="0 0 64 64"><path d="M10 26h34v15a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12z"/><path d="M44 31h4a7 7 0 0 1 0 14h-4"/><path d="M20 8c-3 4 2 7-1 11M32 6c-3 4 2 7-1 11M44 8c-3 4 2 7-1 11"/></symbol>
+  <symbol id="motivo-dia-utn" viewBox="0 0 64 64"><path d="M32 10L6 22l26 12 26-12z"/><path d="M16 28v13c0 4 8 8 16 8s16-4 16-8V28"/><path d="M56 24v16"/></symbol>
+  <symbol id="motivo-fin-invierno" viewBox="0 0 64 64"><circle cx="23" cy="20" r="7"/><path d="M23 5v4M8 20h4M12 9l3 3M34 9l-3 3"/><path d="M22 52h22a9 9 0 0 0 0-18 13 13 0 0 0-24-3 8 8 0 0 0 2 21z"/></symbol>
+  <symbol id="motivo-inicio-primavera" viewBox="0 0 64 64"><circle cx="32" cy="24" r="6"/><path d="M32 18c-7-11-19-6-15 4M32 18c7-11 19-6 15 4M26 29c-11 4-11 17 2 15M38 29c11 4 11 17-2 15M32 44v14M32 50c-5-3-10-3-13 0"/></symbol>
+  <symbol id="motivo-dia-estudiante" viewBox="0 0 64 64"><path d="M6 16h16a8 8 0 0 1 8 8v26a8 8 0 0 0-8-6H6z"/><path d="M58 16H42a8 8 0 0 0-8 8v26a8 8 0 0 1 8-6h16z"/><path d="M46 6l8 7-11 12-8-7z"/></symbol>
+  <symbol id="motivo-fin-primavera" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M13 51l6-6"/></symbol>
+  <symbol id="motivo-fiestas" viewBox="0 0 64 64"><rect x="7" y="27" width="50" height="28" rx="4"/><path d="M7 38h50M32 27v28"/><path d="M32 27c-9 0-15-4-15-9s9-5 15 9c6-14 15-14 15-9s-6 9-15 9z"/></symbol>
+</svg>
+
+</body>
+</html>

@@ -210,6 +210,19 @@ ul {
   color: var(--acento-fuerte);
 }
 
+/* Apagado: sin `href` no se puede tocar ni tabular, y esto lo hace evidente.
+   Lo usa el botón de los descuentos cuando todavía no hay ninguno. */
+.boton[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.boton[aria-disabled="true"]:hover {
+  border-color: var(--borde);
+  background: var(--acento);
+  color: var(--acento-contraste);
+}
+
 /* Para el botón que cierra una pantalla entera, como el de la calculadora. */
 .boton--grande {
   padding: var(--e-3) var(--e-5);

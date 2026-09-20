@@ -46,15 +46,18 @@ emulador del navegador no reproduce ni el enganche ni la inercia del dedo.
 ```
 index.html          # la página principal: cinco secciones con anclas
 presupuesto.html    # la calculadora de presupuestos
+descuentos.html     # los descuentos, que se decoran según la temporada
 estilos/
 ├── base.css        # variables, las dos paletas, tipografía, botones, foco
 ├── secciones.css   # barra, hero, dónde trabajo, contacto, pie
 ├── carrusel.css    # el carrusel de servicios
-└── presupuesto.css # la calculadora, sólo en presupuesto.html
+├── presupuesto.css # la calculadora, sólo en presupuesto.html
+└── descuentos.css  # los colores y dibujos de las trece temporadas
 scripts/
 ├── navegacion.js   # marca el enlace de la sección visible
 ├── carrusel.js     # puntos, rotación y sus frenos
-└── presupuesto.js  # el cálculo, y los precios en dólares
+├── presupuesto.js  # el cálculo, y los precios en dólares
+└── temporada.js    # qué temporada es hoy, y los trece textos
 imagenes/           # favicon (también logo de la barra), retrato, imagen para compartir
 robots.txt, 404.html
 ```
@@ -81,7 +84,9 @@ que encadena pedidos en lugar de hacerlos juntos.
   cuando exista, el JSON-LD. Están juntas en el bloque comentado del `<head>`,
   que es el único lugar a tocar al publicar.
 - **Todos los colores salen de variables** de `base.css`. Así la paleta oscura es
-  un bloque de veinte líneas y no una copia del sitio entero.
+  un bloque de veinte líneas y no una copia del sitio entero. La única excepción
+  son los colores de las temporadas, que viven en `descuentos.css` porque sólo
+  existen en esa página.
 - **Los identificadores de ancla son dirección pública**: `#inicio`, `#zona`,
   `#servicios`, `#presupuesto`, `#contacto`. Renombrarlos rompe los enlaces que Luca ya
   haya mandado por WhatsApp.
@@ -99,7 +104,9 @@ que encadena pedidos en lugar de hacerlos juntos.
 - Clases al estilo BEM, en español: `.tarjeta`, `.tarjeta__titulo`,
   `.boton--principal`.
 - Los comentarios dicen **por qué**, no qué. Lo que hace el código ya se lee.
-- Un solo `<h1>`, `<h2>` por sección, `<h3>` dentro. Sin saltos de nivel.
+- Un solo `<h1>`, `<h2>` por sección, `<h3>` dentro. Sin saltos de nivel. La
+  sección `#presupuesto` es la excepción: tiene dos sub-secciones, cada una con
+  su `<h2>`, y por eso la sección no lleva título propio.
 - `<button>` para acciones y `<a>` para ir a lugares. Nada de `div` con click.
 - Los mensajes de commit empiezan en infinitivo o con «Que…», igual que en los
   otros repositorios de Luca.
@@ -120,6 +127,11 @@ pueda publicar por accidente:
 Los precios de la calculadora no entran acá: están en dólares, en el objeto
 `PRECIOS` de `scripts/presupuesto.js`, y son los únicos números del sitio. La
 cotización la pone el visitante, porque el sitio no le pregunta nada a nadie.
+
+Los trece textos de temporada están en `TEMPORADAS`, en `scripts/temporada.js`:
+son trece variantes de lo mismo y sin compilación no hay forma de tenerlas en el
+HTML sin repetir todo trece veces. Lo que sí está escrito en el HTML es la
+temporada del día en que se publicó, para que sin JavaScript se lea algo.
 
 Al completar un texto, borrar también su comentario de especificación.
 
@@ -150,9 +162,9 @@ Al completar un texto, borrar también su comentario de especificación.
 ## Decisiones cerradas (no reabrir sin que Luca lo pida)
 
 - HTML, CSS y JavaScript a mano, sin dependencias ni compilación.
-- Una sola página con anclas para presentarse. La única excepción es
-  `presupuesto.html`, que Luca pidió aparte porque la calculadora no entra en
-  una sección y se abre sola.
+- Una sola página con anclas para presentarse, más dos páginas aparte que Luca
+  pidió porque no entran en una sección: `presupuesto.html`, la calculadora, y
+  `descuentos.html`, que se decora y se presenta según la temporada del día.
 - Todo en español rioplatense.
 - Sitio agnóstico del hosting.
 - Carrusel con `scroll-snap` y JavaScript sólo como mejora, no un carrusel

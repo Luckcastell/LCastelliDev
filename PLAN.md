@@ -26,8 +26,9 @@ saber de sistemas, y que escribir sea un solo toque.
 ## 3. Estructura
 
 Una página con cinco secciones con ancla: `#inicio`, `#zona`, `#servicios`,
-`#presupuesto`, `#contacto`, más `presupuesto.html`, que es la calculadora. El
-árbol de archivos está en `CLAUDE.md`.
+`#presupuesto`, `#contacto`, más dos páginas aparte: `presupuesto.html`, la
+calculadora, y `descuentos.html`, los descuentos de temporada. El árbol de
+archivos está en `CLAUDE.md`.
 
 ## 4. Fases
 
@@ -70,6 +71,13 @@ medida. Los precios, en dólares, están en `PRECIOS`, arriba de
 precio es sólo por hacerla, revisar el proceso de trabajo puede costar aparte,
 el soporte en línea no está incluido, y todo eso se detalla al hablar.
 
+**Fase 5c — Descuentos de temporada. HECHA.** La sección `#presupuesto` quedó
+en dos columnas: Presupuestos y Descuentos de temporada. `scripts/temporada.js`
+mira la fecha y elige entre trece temporadas, cada una con su texto y su
+decoración —dos colores y un dibujo— en `descuentos.html`. Del 22/1 al 31/1 y
+del 22/10 al 31/10 no hay temporada: ahí se anuncia la que viene y el botón
+queda apagado.
+
 **Fase 6 — Más adelante, si hace falta.** Sección de trabajos hechos o
 testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
@@ -79,6 +87,8 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
 - **Hero**: el título de una línea. La bajada, los cinco servicios
   y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
+- **El seguro mensual**: cuánto sale, qué incluye y por cuánto tiempo, que es
+  la condición de los descuentos del 50 % y del 30 %.
 - **Precio del sistema a medida**: hoy sale lo mismo que uno del catálogo
   —120 dólares—, así que la pregunta no cambia el número. Si tiene que salir
   más, es un valor en `PRECIOS`.

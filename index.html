@@ -38,6 +38,7 @@
 
 <script src="scripts/navegacion.js" defer></script>
 <script src="scripts/carrusel.js" defer></script>
+<script src="scripts/temporada.js" defer></script>
 
 <!--
   PENDIENTE (datos estructurados): el mail y el teléfono ya están en la
@@ -177,12 +178,26 @@
     </div>
   </section>
 
-  <section id="presupuesto" class="seccion" aria-labelledby="titulo-presupuesto">
-    <div class="contenedor">
-      <h2 id="titulo-presupuesto">Presupuesto</h2>
-      <p class="seccion__bajada">¿Querés tener una idea de cuánto sale tu sistema antes de escribirme? Abrí la calculadora, elegí qué necesitás y te da un número aproximado.</p>
-      <p class="aviso">El presupuesto que sale de esta página no es un precio cerrado ni un compromiso: es una guía de lo que probablemente salga tu sistema. El precio de verdad lo acordamos después de hablar, cuando vea cómo trabaja tu negocio y qué necesitás.</p>
-      <p><a class="boton boton--principal" href="presupuesto.html">Calcular mi presupuesto</a></p>
+  <!-- Dos sub-secciones, cada una con su título: por eso esta sección no
+       tiene uno propio y el ancla vive en el contenedor. -->
+  <section id="presupuesto" class="seccion">
+    <div class="contenedor dupla">
+      <section class="dupla__columna" aria-labelledby="titulo-presupuestos">
+        <h2 id="titulo-presupuestos">Presupuestos</h2>
+        <p class="seccion__bajada">¿Querés tener una idea de cuánto sale tu sistema antes de escribirme? Abrí la calculadora, elegí qué necesitás y te da un número aproximado.</p>
+        <p class="aviso">El presupuesto que sale de esta página no es un precio cerrado ni un compromiso: es una guía de lo que probablemente salga tu sistema. El precio de verdad lo acordamos después de hablar, cuando vea cómo trabaja tu negocio y qué necesitás.</p>
+        <p><a class="boton boton--principal" href="presupuesto.html">Calcular mi presupuesto</a></p>
+      </section>
+
+      <section class="dupla__columna" aria-labelledby="titulo-temporada">
+        <h2 id="titulo-temporada">Descuentos de temporada</h2>
+        <!-- El nombre, el texto y el botón los pone scripts/temporada.js según
+             la fecha. Lo que está escrito acá es la temporada del día en que se
+             publicó: sin JavaScript se lee igual, sólo que viejo. -->
+        <p class="temporada__nombre" id="temporada-nombre">Fin del Invierno</p>
+        <p class="seccion__bajada" id="temporada-texto">Se termina el invierno y en primavera repunta la venta: llegá con la página y el sistema listos.</p>
+        <p><a class="boton boton--principal" id="temporada-enlace" href="descuentos.html">Ver los descuentos</a></p>
+      </section>
     </div>
   </section>
 
