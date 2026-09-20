@@ -1,0 +1,118 @@
+/* La calculadora de presupuesto.
+
+   Sólo maquetación: los colores salen de las variables de base.css. El bloque
+   del resultado lleva la clase `panel`, que ya trae los colores de la lámina
+   oscura. */
+
+.calculadora {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 40rem;
+  margin-block: var(--e-5);
+}
+
+/* Cada pregunta, con o sin `fieldset`: el borde de un lado las separa sin
+   encerrarlas en una caja. */
+.campo {
+  margin: 0;
+  padding: 0 0 0 var(--e-4);
+  border: 0;
+  border-inline-start: 2px solid var(--borde);
+}
+
+/* Las preguntas que dependen de otra respuesta aparecen y desaparecen. Con
+   `display: grid` el atributo `hidden` no alcanza para esconderlas. */
+.campo[hidden] {
+  display: none;
+}
+
+.campo__titulo {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--e-2);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.campo__ayuda {
+  margin-bottom: var(--e-2);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  max-width: 48ch;
+}
+
+.campo__numero {
+  width: 100%;
+  max-width: 12rem;
+  min-height: 2.75rem;
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo-alto);
+  color: var(--texto);
+  font: inherit;
+}
+
+/* Toda la línea es zona de toque, no sólo el círculo. */
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.opcion input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--acento);
+  flex: none;
+}
+
+.resultado {
+  max-width: 40rem;
+  padding: var(--e-4) var(--e-5);
+  border-radius: var(--radio-grande);
+}
+
+.resultado__monto {
+  margin: 0;
+  font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.resultado__detalle {
+  margin: var(--e-2) 0 0;
+  color: var(--texto-suave);
+}
+
+.salvedades {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 60ch;
+  margin-block: var(--e-4);
+  color: var(--texto-suave);
+}
+
+/* Punto dibujado a mano: la lista va sin viñetas para que la sangría no se
+   pelee con el resto de la página. */
+.salvedades li {
+  padding-inline-start: var(--e-4);
+  position: relative;
+}
+
+.salvedades li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.65em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+.salvedades li[hidden] {
+  display: none;
+}

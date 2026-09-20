@@ -45,14 +45,16 @@ emulador del navegador no reproduce ni el enganche ni la inercia del dedo.
 
 ```
 index.html          # la página principal: cinco secciones con anclas
-presupuesto.html    # la calculadora de presupuestos, todavía por armar
+presupuesto.html    # la calculadora de presupuestos
 estilos/
 ├── base.css        # variables, las dos paletas, tipografía, botones, foco
 ├── secciones.css   # barra, hero, dónde trabajo, contacto, pie
-└── carrusel.css    # el carrusel de servicios
+├── carrusel.css    # el carrusel de servicios
+└── presupuesto.css # la calculadora, sólo en presupuesto.html
 scripts/
 ├── navegacion.js   # marca el enlace de la sección visible
-└── carrusel.js     # puntos, rotación y sus frenos
+├── carrusel.js     # puntos, rotación y sus frenos
+└── presupuesto.js  # el cálculo, y los precios en dólares
 imagenes/           # favicon (también logo de la barra), retrato, imagen para compartir
 robots.txt, 404.html
 ```
@@ -115,9 +117,9 @@ pueda publicar por accidente:
    mucho mejor que un teléfono equivocado que parezca de verdad.
 4. **Nombres de archivo que avisan**: `og-compartir-PENDIENTE.jpg`.
 
-La calculadora de `presupuesto.html` entra en el punto 1: hasta que Luca no
-defina sus precios no se inventa ninguno, porque el visitante toma por bueno
-el número que ve.
+Los precios de la calculadora no entran acá: están en dólares, en el objeto
+`PRECIOS` de `scripts/presupuesto.js`, y son los únicos números del sitio. La
+cotización la pone el visitante, porque el sitio no le pregunta nada a nadie.
 
 Al completar un texto, borrar también su comentario de especificación.
 

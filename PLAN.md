@@ -61,10 +61,14 @@ inventarlos es peor que no ponerlo.
 dónde publicar, subirlo, completar las cuatro direcciones absolutas y mandarse el
 enlace por WhatsApp para ver cómo queda la vista previa.
 
-**Fase 5b — Calculadora de presupuestos. PENDIENTE.** `presupuesto.html` ya
-está armada, con la advertencia de que el número es orientativo y el enlace
-desde la sección Presupuesto. Falta el cálculo en sí, que necesita los precios
-de Luca (ver §5).
+**Fase 5b — Calculadora de presupuestos. HECHA.** `presupuesto.html` pregunta
+la cotización del dólar —la pone el visitante, así no hace falta preguntarle a
+ningún servicio— y después una o dos cosas más, según la rama: página común,
+tienda a código, tienda en plataforma, sistema del catálogo o sistema a
+medida. Los precios, en dólares, están en `PRECIOS`, arriba de
+`scripts/presupuesto.js`. El resultado siempre va con las salvedades: el
+precio es sólo por hacerla, revisar el proceso de trabajo puede costar aparte,
+el soporte en línea no está incluido, y todo eso se detalla al hablar.
 
 **Fase 6 — Más adelante, si hace falta.** Sección de trabajos hechos o
 testimonios, fuente propia alojada en el sitio, medición de tráfico.
@@ -75,9 +79,9 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
 - **Hero**: el título de una línea. La bajada, los cinco servicios
   y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
-- **Precios para la calculadora**: cuánto sale cada servicio de base, qué
-  agrega cada opción, si el resultado es un monto o un rango, en qué moneda y
-  cada cuánto se actualiza.
+- **Precio del sistema a medida**: hoy sale lo mismo que uno del catálogo
+  —120 dólares—, así que la pregunta no cambia el número. Si tiene que salir
+  más, es un valor en `PRECIOS`.
 - **Contacto**: el mail, el número de WhatsApp con código de país, y una frase
   invitando a escribir.
 - **Pie**: qué va además del nombre y el año.
