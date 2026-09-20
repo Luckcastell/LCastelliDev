@@ -361,13 +361,34 @@
 }
 
 .pie__interior {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-2) var(--e-4);
-  justify-content: space-between;
+  display: grid;
+  gap: var(--e-3);
 }
 
 .pie p {
   margin: 0;
   color: var(--texto-suave);
+}
+
+.pie__atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+}
+
+.pie__nota {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@media (min-width: 40em) {
+  .pie__interior {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  /* La nota ocupa el ancho entero, debajo de las dos columnas. */
+  .pie__nota {
+    grid-column: 1 / -1;
+  }
 }

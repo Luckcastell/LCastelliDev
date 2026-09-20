@@ -92,7 +92,6 @@ Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 - **Precio del sistema a medida**: hoy sale lo mismo que uno del catálogo
   —120 dólares—, así que la pregunta no cambia el número. Si tiene que salir
   más, es un valor en `PRECIOS`.
-- **Pie**: qué va además del nombre y el año.
 - **Imagen para compartir**: 1200×630 en JPG. El retrato ya está: sale de
   `foto1.png`, exportado a 640×640 en WebP (17 KB).
 - **Dominio** y dónde se publica.

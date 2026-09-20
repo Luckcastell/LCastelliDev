@@ -57,7 +57,8 @@ scripts/
 ├── navegacion.js   # marca el enlace de la sección visible
 ├── carrusel.js     # puntos, rotación y sus frenos
 ├── presupuesto.js  # el cálculo, y los precios en dólares
-└── temporada.js    # qué temporada es hoy, y los trece textos
+├── temporada.js    # qué temporada es hoy, y los trece textos
+└── pie.js          # el año del pie, para que no envejezca solo
 imagenes/           # favicon (también logo de la barra), retrato, imagen para compartir
 robots.txt, 404.html
 ```
