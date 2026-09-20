@@ -111,8 +111,12 @@
   flex: none;
 }
 
+/* La caja se achica hasta el largo del texto: con el número puesto queda una
+   pastilla corta, y sin él, el ancho del aviso. Nunca se pasa de la columna,
+   así que en el celular el texto largo sigue partiéndose en varias líneas. */
 .resultado {
-  max-width: 40rem;
+  width: fit-content;
+  max-width: 100%;
   padding: var(--e-5);
   border-radius: var(--radio-grande);
   text-align: center;
@@ -120,7 +124,7 @@
 
 .resultado__monto {
   margin: 0;
-  font-size: clamp(1rem, 1rem + 2vw, 2rem);
+  font-size: 25px;
   font-weight: 400;
   line-height: 1.15;
 }
