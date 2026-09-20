@@ -277,6 +277,11 @@
   opacity: 0.85;
 }
 
+.contacto__lugar {
+  margin-top: var(--e-4);
+  color: var(--texto-suave);
+}
+
 @media (min-width: 40em) {
   .contacto {
     grid-template-columns: repeat(2, 1fr);

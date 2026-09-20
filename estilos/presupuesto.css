@@ -117,7 +117,7 @@
 .resultado {
   width: fit-content;
   max-width: 100%;
-  padding: var(--e-5);
+  padding: var(--e-4);
   border-radius: var(--radio-grande);
   text-align: center;
 }
