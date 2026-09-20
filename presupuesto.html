@@ -52,63 +52,71 @@
       <h1 id="titulo-presupuesto">Calculá tu presupuesto</h1>
       <p class="seccion__bajada">Elegí qué necesitás y te doy un número aproximado, para que sepas con qué te vas a encontrar antes de escribirme.</p>
 
-      <p class="aviso">Este número no es un precio cerrado ni un compromiso: es una guía de lo que probablemente salga tu sistema. El precio de verdad lo acordamos después de hablar, cuando vea cómo trabaja tu negocio y qué necesitás.</p>
+      <div class="presupuesto">
+        <div class="presupuesto__preguntas">
+          <p class="aviso">Este número no es un precio cerrado ni un compromiso: es una guía de lo que probablemente salga tu sistema. El precio de verdad lo acordamos después de hablar, cuando vea cómo trabaja tu negocio y qué necesitás.</p>
 
-      <form class="calculadora" id="calculadora">
-        <div class="campo">
-          <label class="campo__titulo" for="dolar">¿A cuánto está el dólar hoy?</label>
-          <p class="campo__ayuda" id="ayuda-dolar">En pesos. Mis precios están en dólares, y preguntártelo es la forma de que el número esté al día sin que la página le pregunte nada a nadie.</p>
-          <input class="campo__numero" type="number" id="dolar" name="dolar" min="1" step="1"
-                 inputmode="numeric" autocomplete="off" aria-describedby="ayuda-dolar" placeholder="1500">
+          <form class="calculadora" id="calculadora">
+            <div class="campo">
+              <label class="campo__titulo" for="dolar">¿A cuánto está el dólar hoy?</label>
+              <input class="campo__numero" type="number" id="dolar" name="dolar" min="1" step="1"
+                     inputmode="numeric" autocomplete="off" placeholder="0000">
+            </div>
+
+            <fieldset class="campo">
+              <legend class="campo__titulo">¿Qué necesitás?</legend>
+              <label class="opcion"><input type="radio" name="que" value="pagina" checked> Una página web</label>
+              <label class="opcion"><input type="radio" name="que" value="sistema"> Un sistema de gestión</label>
+            </fieldset>
+
+            <fieldset class="campo" id="campo-pagina">
+              <legend class="campo__titulo">¿Qué tipo de página?</legend>
+              <label class="opcion"><input type="radio" name="pagina" value="otra" checked> Una página para mostrar el negocio</label>
+              <label class="opcion"><input type="radio" name="pagina" value="tienda"> Una tienda online, para vender por internet</label>
+            </fieldset>
+
+            <fieldset class="campo" id="campo-como" hidden>
+              <legend class="campo__titulo">¿Cómo hacemos la tienda?</legend>
+              <label class="opcion"><input type="radio" name="como" value="codigo" checked> Desde cero, escrita a código</label>
+              <label class="opcion"><input type="radio" name="como" value="plataforma"> Sobre una plataforma de tiendas online</label>
+            </fieldset>
+
+            <fieldset class="campo" id="campo-sistema" hidden>
+              <legend class="campo__titulo">¿Qué sistema?</legend>
+              <label class="opcion"><input type="radio" name="sistema" value="catalogo" checked> Uno de los que ya tengo hechos: inventario o finanzas</label>
+              <label class="opcion"><input type="radio" name="sistema" value="medida"> Uno a medida de tu negocio</label>
+            </fieldset>
+          </form>
         </div>
 
-        <fieldset class="campo">
-          <legend class="campo__titulo">¿Qué necesitás?</legend>
-          <label class="opcion"><input type="radio" name="que" value="pagina" checked> Una página web</label>
-          <label class="opcion"><input type="radio" name="que" value="sistema"> Un sistema de gestión</label>
-        </fieldset>
+        <!-- El resultado va antes que las salvedades en el HTML —primero el
+             número, después las aclaraciones sobre ese número—, y en pantalla
+             ancha la grilla los da vuelta, como en el diseño. Lo único que se
+             enfoca es el botón, que queda último de las dos formas. -->
+        <div class="presupuesto__resumen">
+          <!-- role="status": el lector de pantalla avisa el número nuevo sin
+               interrumpir lo que se esté leyendo. -->
+          <div class="resultado panel" role="status">
+            <p class="resultado__monto" id="monto">Te falta poner a cuánto está el dólar</p>
+          </div>
 
-        <fieldset class="campo" id="campo-pagina">
-          <legend class="campo__titulo">¿Qué tipo de página?</legend>
-          <label class="opcion"><input type="radio" name="pagina" value="otra" checked> Una página para mostrar el negocio</label>
-          <label class="opcion"><input type="radio" name="pagina" value="tienda"> Una tienda online, para vender por internet</label>
-        </fieldset>
+          <noscript>
+            <p class="aviso">La calculadora necesita JavaScript, y lo tenés apagado. Escribime y te paso el número a mano.</p>
+          </noscript>
 
-        <fieldset class="campo" id="campo-como" hidden>
-          <legend class="campo__titulo">¿Cómo hacemos la tienda?</legend>
-          <label class="opcion"><input type="radio" name="como" value="codigo" checked> Desde cero, escrita a código</label>
-          <label class="opcion"><input type="radio" name="como" value="plataforma"> Sobre una plataforma de tiendas online</label>
-        </fieldset>
+          <!-- Las salvedades viven acá y no en el JavaScript: son texto, y el
+               texto se edita en el HTML. El script sólo cambia la palabra que
+               varía y esconde la del soporte cuando no corresponde. -->
+          <ul class="salvedades">
+            <li>Este precio es sólo por hacer <span id="la-cosa">la página</span>.</li>
+            <li>Si hace falta revisar cómo trabaja tu negocio, esa revisión puede tener un costo aparte.</li>
+            <li id="salvedad-soporte">Tampoco incluye el costo del soporte en línea.</li>
+            <li>Todos esos costos te los aclaro cuando hablemos y te pase el presupuesto detallado.</li>
+          </ul>
 
-        <fieldset class="campo" id="campo-sistema" hidden>
-          <legend class="campo__titulo">¿Qué sistema?</legend>
-          <label class="opcion"><input type="radio" name="sistema" value="catalogo" checked> Uno de los que ya tengo hechos: inventario o finanzas</label>
-          <label class="opcion"><input type="radio" name="sistema" value="medida"> Uno a medida de tu negocio</label>
-        </fieldset>
-      </form>
-
-      <!-- role="status" y no <output>: el resultado son dos párrafos, y así el
-           lector de pantalla avisa el número nuevo sin interrumpir. -->
-      <div class="resultado panel" role="status">
-        <p class="resultado__monto" id="monto">Poné a cuánto está el dólar</p>
-        <p class="resultado__detalle" id="detalle">y te muestro cuánto sale, más o menos.</p>
+          <p class="presupuesto__accion"><a class="boton boton--principal boton--grande" href="index.html#contacto">Escribime y lo vemos juntos</a></p>
+        </div>
       </div>
-
-      <noscript>
-        <p class="aviso">La calculadora necesita JavaScript, y lo tenés apagado. Escribime y te paso el número a mano.</p>
-      </noscript>
-
-      <!-- Las salvedades viven acá y no en el JavaScript: son texto, y el texto
-           se edita en el HTML. El script sólo cambia la palabra que varía y
-           esconde la del soporte cuando no corresponde. -->
-      <ul class="salvedades">
-        <li>Este precio es sólo por hacer <span id="la-cosa">la página</span>.</li>
-        <li>Si hace falta revisar cómo trabaja tu negocio, esa revisión puede tener un costo aparte.</li>
-        <li id="salvedad-soporte">Tampoco incluye el costo del soporte en línea.</li>
-        <li>Todos esos costos te los aclaro cuando hablemos y te pase el presupuesto detallado.</li>
-      </ul>
-
-      <p><a class="boton boton--principal" href="index.html#contacto">Mejor escribime y lo vemos juntos</a></p>
     </div>
   </section>
 

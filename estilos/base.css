@@ -210,6 +210,13 @@ ul {
   color: var(--acento-fuerte);
 }
 
+/* Para el botón que cierra una pantalla entera, como el de la calculadora. */
+.boton--grande {
+  padding: var(--e-3) var(--e-5);
+  min-height: 3.25rem;
+  font-size: 1.15rem;
+}
+
 .boton--principal {
   background: var(--acento);
   border-color: var(--acento);

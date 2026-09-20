@@ -4,11 +4,53 @@
    del resultado lleva la clase `panel`, que ya trae los colores de la lámina
    oscura. */
 
+/* Dos columnas en pantalla ancha: a la izquierda lo que se responde, a la
+   derecha lo que sale de eso. En el celular es una sola columna, y ahí el
+   número aparece justo después de las preguntas. */
+.presupuesto {
+  display: grid;
+  gap: var(--e-5);
+  align-items: start;
+  margin-top: var(--e-5);
+}
+
+.presupuesto__resumen {
+  display: grid;
+  align-content: start;
+  gap: var(--e-4);
+}
+
+.presupuesto__accion {
+  margin: 0;
+}
+
+@media (min-width: 60em) {
+  .presupuesto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-6);
+  }
+
+  /* Las salvedades suben arriba del número, como en el diseño. Se cambia
+     el orden de la grilla y no el del HTML: así el lector de pantalla sigue
+     leyendo primero el número y después las aclaraciones sobre él. */
+  .presupuesto__resumen .salvedades {
+    grid-row: 1;
+  }
+
+  .presupuesto__resumen .resultado {
+    grid-row: 2;
+  }
+
+  .presupuesto__resumen .presupuesto__accion {
+    grid-row: 3;
+  }
+}
+
 .calculadora {
   display: grid;
   gap: var(--e-4);
   max-width: 40rem;
-  margin-block: var(--e-5);
+  margin-block: var(--e-4);
 }
 
 /* Cada pregunta, con o sin `fieldset`: el borde de un lado las separa sin
@@ -71,27 +113,23 @@
 
 .resultado {
   max-width: 40rem;
-  padding: var(--e-4) var(--e-5);
+  padding: var(--e-5);
   border-radius: var(--radio-grande);
+  text-align: center;
 }
 
 .resultado__monto {
   margin: 0;
-  font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
-  font-weight: 800;
+  font-size: clamp(1rem, 1rem + 2vw, 2rem);
+  font-weight: 400;
   line-height: 1.15;
-}
-
-.resultado__detalle {
-  margin: var(--e-2) 0 0;
-  color: var(--texto-suave);
 }
 
 .salvedades {
   display: grid;
-  gap: var(--e-2);
+  gap: var(--e-3);
   max-width: 60ch;
-  margin-block: var(--e-4);
+  margin: 0;
   color: var(--texto-suave);
 }
 

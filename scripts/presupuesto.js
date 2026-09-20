@@ -11,9 +11,6 @@
 (function () {
   "use strict";
 
-  /* En dólares. Es lo único que hay que tocar cuando cambien los precios.
-     Hoy el sistema del catálogo y el sistema a medida salen lo mismo: si algún
-     día el de a medida sale más, se cambia acá y nada más. */
   var PRECIOS = {
     paginaComun: 120,
     tiendaACodigo: 140,
@@ -30,7 +27,6 @@
   var campoComo = document.getElementById("campo-como");
   var campoSistema = document.getElementById("campo-sistema");
   var monto = document.getElementById("monto");
-  var detalle = document.getElementById("detalle");
   var laCosa = document.getElementById("la-cosa");
   var salvedadSoporte = document.getElementById("salvedad-soporte");
 
@@ -77,13 +73,11 @@
     var dolares = enDolares();
 
     if (!(cotizacion > 0)) {
-      monto.textContent = "Poné a cuánto está el dólar";
-      detalle.textContent = "y te muestro cuánto sale, más o menos.";
+      monto.textContent = "Te falta poner a cuánto está el dólar";
       return;
     }
 
     monto.textContent = enPesos(dolares * cotizacion);
-    detalle.textContent = "Son " + dolares + " dólares, al valor que pusiste. Es un número aproximado.";
   }
 
   form.addEventListener("input", actualizar);
