@@ -48,7 +48,7 @@ presentación que antes estaba en Sobre mí; Dónde trabajo —Caballito y Flore
 toda CABA, y virtual para el resto—; Contacto con enlaces a mail y WhatsApp, y
 pie. Todo lo que Luca tiene que definir está marcado (ver §5).
 
-**Fase 3 — Carrusel. HECHA.** Las cinco tarjetas de servicios con `scroll-snap`,
+**Fase 3 — Carrusel. HECHA.** Las seis tarjetas de servicios con `scroll-snap`,
 usables sin JavaScript; puntos centrados y rotación cada 15 s como agregado, sin
 flechas ni botón de pausa. La rotación no
 arranca si las tarjetas ya entran todas en pantalla, ni con movimiento reducido; frena con el puntero encima, con
@@ -92,7 +92,7 @@ testimonios, fuente propia alojada en el sitio, medición de tráfico.
 
 Todo esto está marcado en el código con `PENDIENTE` o `[[ENTRE CORCHETES]]`:
 
-- **Hero**: el título de una línea. La bajada, los cinco servicios
+- **Hero**: el título de una línea. La bajada, los seis servicios
   y la bajada de Dónde trabajo ya salen de los posteos de Instagram.
 - **El seguro mensual**: cuánto sale, qué incluye y por cuánto tiempo, que es
   la condición de los descuentos del 50 % y del 30 %.
