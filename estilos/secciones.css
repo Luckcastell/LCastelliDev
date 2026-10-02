@@ -372,32 +372,14 @@
   color: var(--acento-fuerte);
 }
 
-.dato__icono {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--acento);
-  color: var(--acento-contraste);
+.dato__imagen {
+  display: block;
+  /* El `alt` se lee solo si la imagen no cargó, y entonces conviene que la
+     fila no se desarme: el alto mínimo del enlace ya la sostiene. */
+  max-width: 100%;
+  height: auto;
 }
 
-.dato__dibujo {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-
-.dato__texto {
-  min-width: 0;
-  word-break: break-word;
-}
-
-.dato__etiqueta {
-  font-weight: 700;
-}
-
-/* En vertical: quedan como una columna de atajos al costado de los datos. */
 .atajos {
   display: flex;
   flex-direction: column;

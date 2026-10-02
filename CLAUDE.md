@@ -60,7 +60,8 @@ scripts/
 ├── presupuesto.js  # el cálculo, y los precios en dólares
 ├── temporada.js    # qué temporada es hoy, y los trece textos
 └── pie.js          # el año del pie, para que no envejezca solo
-imagenes/           # favicon (también logo de la barra), retrato, imagen para compartir
+imagenes/           # favicon (también logo de la barra), retrato, imagen para
+                    # compartir, y las cuatro filas de contacto en imagen
 robots.txt, 404.html
 ```
 
